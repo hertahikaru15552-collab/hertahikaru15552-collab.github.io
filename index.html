@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个安静记录文字、项目与生活的私人博客。">
+  <title>Hauntuuu · Blog</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="返回首页">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="menu" class="menu">
+        <li><a href="projects/index.html">项目</a></li>
+        <li><a href="tags/index.html">标签</a></li>
+        <li><a href="friends/index.html">朋友</a></li>
+        <li><a href="about/index.html">关于</a></li>
+        <li><a class="icon-link" href="search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main profile-main">
+    <section class="profile" aria-labelledby="profile-title">
+      <img class="avatar" src="assets/avatar.png" alt="Hauntuuu 的头像" width="150" height="150">
+      <h1 id="profile-title">Hauntuuu</h1>
+      <p class="motto">才识是年岁的冠冕，正如思念是我们共度的时间</p>
+    </section>
+
+    <section class="profile-intro" aria-labelledby="intro-title">
+      <div class="section-heading">
+        <h2 id="intro-title">个人简介</h2>
+      </div>
+      <p>本科毕业于西北农林科技大学机械类农业机械及其自动化，现电子科技大学机械工程（机器人与无人系统方向）硕士研究生在读。</p>
+    </section>
+
+    <section class="recent home-showcase" aria-labelledby="recent-title">
+      <div class="section-heading">
+        <h2 id="recent-title">项目</h2>
+        <a href="projects/index.html">全部项目</a>
+      </div>
+      <article class="entry project-entry"><a href="projects/go2-mpc-validation/index.html">
+          <img class="entry-media" loading="lazy" style="object-fit:contain" src="assets/projects/go2-mpc-validation/go2.png" alt="MuJoCo 平地上的 Unitree Go2 四足机器人">
+          <span class="project-kicker">四足机器人 · 模型预测控制</span><h3>Go2 四足机器人运动控制仿真与抗扰验证</h3><p>对照三档 MPC 求解频率，测量速度跟踪、侧推恢复，以及规划延迟对闭环运行的影响。</p>
+        </a></article>
+      <article class="entry project-entry"><a href="projects/ur5e-motion-control/index.html">
+          <img class="entry-media" loading="lazy" style="object-fit:contain" src="assets/projects/ur5e-motion-control/poster.jpg" alt="UR5e 在普通、近肘奇异和近腕奇异三种工况下的同步回放">
+          <span class="project-kicker">机械臂 · 运动学与控制</span><h3>UR5e 机械臂轨迹跟踪与运动控制验证</h3><p>用画圆轨迹测量末端误差，用单关节扰动检验雅可比近似，并对照奇异位形附近的控制表现。</p>
+        </a></article>
+      <article class="entry project-entry">
+        <a href="projects/smart-car/index.html">
+          <video class="entry-media" autoplay loop muted playsinline poster="assets/projects/smart-car/demo-poster.png">
+            <source src="assets/projects/smart-car/demo.mp4" type="video/mp4">
+          </video>
+          <span class="project-kicker">团队负责人</span>
+          <h3>机电一体化智能装备小车</h3>
+          <p>完成机械臂建模、控制系统设计和整机调试。项目包含语音控制、红外避障、颜色识别、机械臂抓取和喷药模拟。</p>
+        </a>
+      </article>
+      <article class="entry thesis-entry">
+        <a href="projects/thesis/index.html">
+          <img class="entry-media" src="assets/projects/thesis/machine-model.png" alt="直注式玉米秸秆粉碎深埋还田机三维模型">
+          <span class="project-kicker">本科毕业设计 · 机械设计 / 自动控制</span>
+          <h3>直注式玉米秸秆粉碎深埋还田机设计</h3>
+          <p>围绕玉米秸秆还田质量和机具作业效率，完成整机方案设计、关键部件参数计算、SolidWorks 三维建模、开沟器有限元分析，并设计基于 C51 单片机的简易开沟控制方案。</p>
+          <ul class="compact-list">
+            <li>整机由秸秆收集、粉碎、螺旋输送、开沟深埋和控制系统组成。</li>
+            <li>重点优化开沟铲与腐熟剂添加位置，减少人工参与，提高作业连续性。</li>
+            <li>使用 ANSYS Workbench 对双圆盘开沟器进行静力学和模态分析，验证结构满足设计要求。</li>
+          </ul>
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span>全站约 2,400 字 / 慢慢写，不着急。</span>
+      <nav aria-label="页脚链接">
+        <a href="privacy-policy/index.html">Privacy</a>
+        <a href="copyright-statement/index.html">Copyright</a>
+        <a href="now/index.html">Now</a>
+        <a href="contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer></body>
+</html>

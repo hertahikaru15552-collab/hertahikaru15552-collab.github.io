@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="机电一体化智能装备小车项目展示，包含演示视频、系统结构、代码模块和项目附件。">
+  <title>机电一体化智能装备小车 · Hauntuuu</title>
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/projects/smart-car/code-sections.js"></script>
+  <script src="../../assets/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../index.html">项目</a></li>
+        <li><a href="../../tags/index.html">标签</a></li>
+        <li><a href="../../friends/index.html">朋友</a></li>
+        <li><a href="../../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main project-main">
+    <article class="project-detail">
+      <header class="project-hero">
+        <video class="hero-video" autoplay loop muted playsinline controls poster="../../assets/projects/smart-car/demo-poster.png">
+          <source src="../../assets/projects/smart-car/demo.mp4" type="video/mp4">
+        </video>
+        <div class="project-hero-copy">
+          <span class="project-kicker">团队负责人</span>
+          <h1>机电一体化智能装备小车</h1>
+          <p>围绕智能移动式采摘与喷药场景，完成机械结构建模、控制系统设计和整机调试。项目集成 STM32/LUBY 控制器、视觉识别、语音控制、红外避障、机械臂抓取和喷药模拟。</p>
+        </div>
+      </header>
+
+      <section class="project-section" aria-labelledby="overview-title">
+        <h2 id="overview-title">项目概览</h2>
+        <div class="facts-grid">
+          <div><strong>技术工具</strong><span>SolidWorks, Proteus, Keil uVision5, STM32 单片机板, LUBY 控制器</span></div>
+          <div><strong>项目方向</strong><span>智能移动平台、机械臂执行、视觉识别、语音交互、红外避障</span></div>
+          <div><strong>我的职责</strong><span>机械臂建模与爆炸图绘制，ANSYS 力学仿真与校核，控制系统设计，避障系统调试，中期及结题答辩</span></div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="system-title">
+        <h2 id="system-title">系统结构</h2>
+        <p>小车将运动控制、传感器输入和执行机构分层处理。底盘负责行走与转向，摄像头和红外传感器提供目标与障碍信息，机械臂执行抓取、投放和喷药动作。</p>
+        <div class="image-grid">
+          <figure>
+            <img src="../../assets/projects/smart-car/car-render.png" alt="智能小车整机模型">
+            <figcaption>整机模型与机械臂布局</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/projects/smart-car/car-structure.png" alt="小车结构标注">
+            <figcaption>底盘、摄像头、机械臂与传感器布置</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/projects/smart-car/program-flow.png" alt="程序流程图">
+            <figcaption>程序流程图</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/projects/smart-car/code-overview.png" alt="图形化程序框架">
+            <figcaption>图形化程序框架</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="modules-title">
+        <h2 id="modules-title">代码分层</h2>
+        <p>控制程序按功能拆分为 8 个模块。每个模块下面先说明它负责的工作，再展开完整代码。</p>
+        <div class="code-modules" data-code-modules></div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span>全站约 2,400 字 / 慢慢写，不着急。</span>
+      <nav aria-label="页脚链接">
+        <a href="../../privacy-policy/index.html">Privacy</a>
+        <a href="../../copyright-statement/index.html">Copyright</a>
+        <a href="../../now/index.html">Now</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

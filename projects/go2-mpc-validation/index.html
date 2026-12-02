@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对照三档 MPC 求解频率，测量速度跟踪、侧推恢复，以及规划延迟对闭环运行的影响。">
+  <title>Go2 四足机器人运动控制仿真与抗扰验证 · Hauntuuu</title>
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+<style>
+    .experiment-media { margin: 0; display: grid; gap: .55rem; }
+    .experiment-media :is(img,video) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+    .experiment-media figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.6; }
+    .project-hero .experiment-media, .project-hero-copy { min-width: 0; } .project-hero h1 { text-wrap: balance; }
+    .project-section a { text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../index.html">项目</a></li>
+        <li><a href="../../tags/index.html">标签</a></li>
+        <li><a href="../../friends/index.html">朋友</a></li>
+        <li><a href="../../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main project-main"><article class="project-detail">
+      <header class="project-hero"><figure class="experiment-media"><a href="../../assets/projects/go2-mpc-validation/go2.png"><img loading="lazy" src="../../assets/projects/go2-mpc-validation/go2.png" alt="MuJoCo 中的 Go2 平地仿真场景。"></a><figcaption>MuJoCo 中的 Go2 平地仿真场景。</figcaption></figure><div class="project-hero-copy"><span class="project-kicker">四足机器人 · 模型预测控制</span><h1>Go2 四足机器人运动控制仿真与抗扰验证</h1><p>同一台 Go2 在 200 Hz 和 250 Hz 下能跟得一样准吗？在 MuJoCo 平地速度阶跃实验中，200 Hz 的前向速度误差接近 250 Hz，每仿真秒的求解 CPU 耗时少了 14.5%。</p><p><a href="https://github.com/hertahikaru15552-collab/go2-mpc-validation">在 GitHub 查看代码、数据与复现步骤 ↗</a></p></div></header>
+      <section class="project-section"><h2>速度阶跃与求解频率</h2><p>仿真每 2 ms 推进一步。200 Hz 对应的 5 ms 周期落在两个物理步之间，直接取整会让求解器实际跑到 250 Hz。用 2 步和 3 步交替调度后，14 s 实测求解 2,800 次。</p><figure class="experiment-media"><a href="../../assets/projects/go2-mpc-validation/tracking.png"><img loading="lazy" src="../../assets/projects/go2-mpc-validation/tracking.png" alt="平地速度阶跃实验中的指令与前向速度响应。"></a><figcaption>平地速度阶跃实验中的指令与前向速度响应。</figcaption></figure><figure class="experiment-media"><a href="../../assets/projects/go2-mpc-validation/frequency.png"><img loading="lazy" src="../../assets/projects/go2-mpc-validation/frequency.png" alt="100、200、250 Hz 的调度对照。200 与 250 Hz 的速度 RMSE 分别为 0.05129、0.05140 m/s。"></a><figcaption>100、200、250 Hz 的调度对照。200 与 250 Hz 的速度 RMSE 分别为 0.05129、0.05140 m/s。</figcaption></figure></section><section class="project-section"><h2>持续推力与短推恢复</h2><p>200 Hz 下开启固定外力补偿，20 N 恒力造成的横漂从 +0.833 m 变为 −0.126 m，漂移方向发生反转。换成 60 N 短推，将八个步态相位分别与同相位的零推力回合配对，横向速度误差积分的中位数从 0.07435 m 增至 0.12311 m。固定补偿在这两类工况下产生了不同效果。</p></section><section class="project-section"><h2>ROS 2 软件在环</h2><p>原生 C++ acados 与 Python 接口对同一输入回放 500 帧，状态、控制和对偶量逐帧最大差均为 0。在 WSL2 异步闭环中，持续附加 8 ms 延迟后，两种后端各两轮均提前终止。</p><figure class="experiment-media"><a href="../../assets/projects/go2-mpc-validation/latency.png"><img loading="lazy" src="../../assets/projects/go2-mpc-validation/latency.png" alt="异步闭环的延迟记录。求解数值一致时，计划抵达执行端的时间仍会变化。"></a><figcaption>异步闭环的延迟记录。求解数值一致时，计划抵达执行端的时间仍会变化。</figcaption></figure></section>
+      <section class="project-section"><h2>项目分工与来源</h2><p>我发起了这项仿真实验，运行速度阶跃示例，并提出扰动观测和软件在环的验收要求。</p><p>仿真基于 <a href="https://github.com/iit-DLSLab/Quadruped-PyMPC">Quadruped-PyMPC</a>。图表和数值来自本项目的实验记录。</p></section>
+    </article></main>
+
+  <footer class="footer">
+    <div>
+      <span>Hauntuuu · 项目记录</span>
+      <nav aria-label="页脚链接">
+        <a href="../../privacy-policy/index.html">Privacy</a>
+        <a href="../../copyright-statement/index.html">Copyright</a>
+        <a href="../../now/index.html">Now</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

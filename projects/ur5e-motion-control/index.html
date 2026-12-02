@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用画圆轨迹测量末端误差，用单关节扰动检验雅可比近似，并对照奇异位形附近的控制表现。">
+  <title>UR5e 机械臂轨迹跟踪与运动控制验证 · Hauntuuu</title>
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+<style>
+    .experiment-media { margin: 0; display: grid; gap: .55rem; }
+    .experiment-media :is(img,video) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+    .experiment-media figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.6; }
+    .project-hero .experiment-media, .project-hero-copy { min-width: 0; } .project-hero h1 { text-wrap: balance; }
+    .project-section a { text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../index.html">项目</a></li>
+        <li><a href="../../tags/index.html">标签</a></li>
+        <li><a href="../../friends/index.html">朋友</a></li>
+        <li><a href="../../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main project-main"><article class="project-detail">
+      <header class="project-hero"><figure class="experiment-media"><video controls playsinline preload="metadata" aria-label="从左到右为普通、近肘奇异、近腕奇异三种姿态，同步回放相同的目标轨迹。" poster="../../assets/projects/ur5e-motion-control/poster.jpg"><source src="../../assets/projects/ur5e-motion-control/motion.mp4" type="video/mp4"></video><figcaption>从左到右为普通、近肘奇异、近腕奇异三种姿态，同步回放相同的目标轨迹。 · <a href="../../assets/projects/ur5e-motion-control/motion.mp4">打开视频</a></figcaption></figure><div class="project-hero-copy"><span class="project-kicker">机械臂 · 运动学与控制</span><h1>UR5e 机械臂轨迹跟踪与运动控制验证</h1><p>同一段 50 mm 直线往返轨迹，分别从弯肘、近肘奇异和近腕奇异姿态启动。同步回放配合逐步误差曲线，展示姿态变化如何影响末端跟踪和关节速度。</p><p><a href="https://github.com/hertahikaru15552-collab/ur5e-motion-control">在 GitHub 查看代码、数据与复现步骤 ↗</a></p></div></header>
+      <section class="project-section"><h2>画圆时误差有多大</h2><p>在三圈运动中，每 2 ms 对齐一次目标与实际末端位置。3,000 个样本的三维位置 RMSE 为 22.521 mm，末圈为 18.384 mm。XY 投影展示轨迹形状，三维误差曲线保留高度方向偏差。</p><figure class="experiment-media"><a href="../../assets/projects/ur5e-motion-control/trajectory.png"><img loading="lazy" src="../../assets/projects/ur5e-motion-control/trajectory.png" alt="画圆基线的 XY 投影，叠加目标与实际轨迹。"></a><figcaption>画圆基线的 XY 投影，叠加目标与实际轨迹。</figcaption></figure><figure class="experiment-media"><a href="../../assets/projects/ur5e-motion-control/error.png"><img loading="lazy" src="../../assets/projects/ur5e-motion-control/error.png" alt="同一批样本的三维位置误差随时间变化。"></a><figcaption>同一批样本的三维位置误差随时间变化。</figcaption></figure></section><section class="project-section"><h2>雅可比预测与奇异位形</h2><p>用雅可比第一列预测单轴小角度转动引起的末端位移，再用两次正运动学求实际位移差。UR5e 首轴转动 0.01 rad 时两者相差 0.03631 mm，步长减半后差值为 0.00908 mm，约为原来的四分之一。</p><figure class="experiment-media"><a href="../../assets/projects/ur5e-motion-control/solvers.png"><img loading="lazy" src="../../assets/projects/ur5e-motion-control/solvers.png" alt="三种姿态各比较五种求逆配置，联合观察位置误差、限幅前关节速度和最小奇异值。"></a><figcaption>三种姿态各比较五种求逆配置，联合观察位置误差、限幅前关节速度和最小奇异值。</figcaption></figure></section><section class="project-section"><h2>接触控制与跨平台回归</h2><p>同平台回归中，Windows 和 Linux 分别通过 12 组、23,500 步。跨平台同状态力矩对照通过 12/12 组，连续开环重放通过 1/12 组。把两种对照分开，可以区分单步控制输出与后续轨迹积累的偏差。</p><figure class="experiment-media"><video controls playsinline preload="metadata" aria-label="任务空间控制实验回放，展示机械臂在仿真中的运动与接触工况。"><source src="../../assets/projects/ur5e-motion-control/contact.mp4" type="video/mp4"></video><figcaption>任务空间控制实验回放，展示机械臂在仿真中的运动与接触工况。 · <a href="../../assets/projects/ur5e-motion-control/contact.mp4">打开视频</a></figcaption></figure></section>
+      <section class="project-section"><h2>项目分工与来源</h2><p>我完成画圆入门实验，提出用正运动学位移核对雅可比预测，并确认 Windows 和 Linux 分别以本平台 Python 结果验收。</p><p>仿真基于 <a href="https://github.com/kevinzakka/mjctrl">mjctrl</a>。图表和数值来自本项目的实验记录。</p></section>
+    </article></main>
+
+  <footer class="footer">
+    <div>
+      <span>Hauntuuu · 项目记录</span>
+      <nav aria-label="页脚链接">
+        <a href="../../privacy-policy/index.html">Privacy</a>
+        <a href="../../copyright-statement/index.html">Copyright</a>
+        <a href="../../now/index.html">Now</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

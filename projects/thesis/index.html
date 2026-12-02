@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="直注式玉米秸秆粉碎深埋还田机毕业设计项目展示。">
+  <title>直注式玉米秸秆粉碎深埋还田机设计 · Hauntuuu</title>
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../index.html">项目</a></li>
+        <li><a href="../../tags/index.html">标签</a></li>
+        <li><a href="../../friends/index.html">朋友</a></li>
+        <li><a href="../../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main project-main">
+    <article class="project-detail">
+      <header class="project-hero">
+        <img class="hero-video" src="../../assets/projects/thesis/machine-model.png" alt="直注式玉米秸秆粉碎深埋还田机三维模型">
+        <div class="project-hero-copy">
+          <span class="project-kicker">本科毕业设计 · 农业机械 / 自动控制</span>
+          <h1>直注式玉米秸秆粉碎深埋还田机设计</h1>
+          <p>围绕玉米秸秆还田作业，设计集收集、粉碎、输送、开沟深埋和控制系统于一体的农业机械方案。</p>
+        </div>
+      </header>
+
+      <section class="project-section" aria-labelledby="overview-title">
+        <h2 id="overview-title">项目概览</h2>
+        <div class="facts-grid">
+          <div><strong>设计对象</strong><span>玉米秸秆粉碎深埋还田机</span></div>
+          <div><strong>技术工具</strong><span>SolidWorks, ANSYS Workbench, Proteus, Keil uVision5, C51</span></div>
+          <div><strong>系统组成</strong><span>秸秆收集装置、粉碎装置、螺旋输送装置、开沟深埋装置、控制系统</span></div>
+          <div><strong>控制对象</strong><span>根据作业状态控制开沟机构，实现不同工况下的开沟深埋动作</span></div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="system-title">
+        <h2 id="system-title">系统结构</h2>
+        <p>整机前端完成秸秆收集与粉碎，中部通过螺旋机构输送物料，后端完成开沟和深埋。控制系统用于读取传感器状态，并驱动执行机构完成开沟调整。</p>
+        <div class="image-grid">
+          <figure>
+            <img src="../../assets/projects/thesis/machine-model.png" alt="整机三维模型">
+            <figcaption>整机三维模型</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/projects/thesis/structure-drawing.png" alt="整机结构示意图">
+            <figcaption>整机结构示意图</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/projects/thesis/analysis.png" alt="开沟器有限元分析结果">
+            <figcaption>开沟器有限元分析</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/projects/thesis/control-circuit.png" alt="控制系统仿真电路">
+            <figcaption>控制系统仿真电路</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="design-title">
+        <h2 id="design-title">设计内容</h2>
+        <div class="facts-grid">
+          <div><strong>机械结构</strong><span>完成关键部件尺寸计算和三维建模，确定收集、粉碎、输送和开沟机构的布置关系。</span></div>
+          <div><strong>仿真校核</strong><span>对双圆盘开沟器进行静力学和模态分析，检查结构受力和振动特性。</span></div>
+          <div><strong>控制系统</strong><span>基于 C51 单片机设计传感器读取、执行机构控制和 Proteus 仿真电路。</span></div>
+          <div><strong>作业作用</strong><span>将粉碎后的秸秆送入开沟区域并深埋，改善秸秆还田均匀性和连续作业能力。</span></div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="control-title">
+        <h2 id="control-title">控制流程</h2>
+        <p>控制部分使用红外模块判断开沟机构接近地面，两个限位开关判断往复行程位置，单片机通过电机驱动模块控制执行机构正反转。</p>
+        <div class="image-grid">
+          <figure>
+            <img src="../../assets/projects/thesis/control-interface.png" alt="控制程序调试界面">
+            <figcaption>控制程序调试界面</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="program-title">
+        <h2 id="program-title">控制程序</h2>
+        <p>红外模块采用开关量输出，距离阈值由模块电位器调节；限位开关用于保护往复行程。松软土壤模式下机构直接往复开沟，坚硬土壤模式下先保持下行动作 30 秒，再进入往复运动。</p>
+        <pre><code>#include &lt;reg52.h&gt;
+
+#define uint unsigned int
+#define uchar unsigned char
+
+sbit IR_NEAR    = P3^2;  // 红外模块，检测到接近地面时输出低电平
+sbit LIM_TOP    = P3^3;  // 上限位开关，触发时输出低电平
+sbit LIM_BOTTOM = P3^4;  // 下限位开关，触发时输出低电平
+sbit MODE_HARD  = P3^5;  // 土壤模式选择，低电平为坚硬土壤
+
+sbit MOTOR_IN1  = P2^0;  // H 桥方向控制 1
+sbit MOTOR_IN2  = P2^1;  // H 桥方向控制 2
+sbit MOTOR_EN   = P2^2;  // 电机使能端
+
+#define TIMER0_H 0xFC    // 11.0592MHz 晶振下约 1ms 定时
+#define TIMER0_L 0x67
+#define STROKE_TIMEOUT_MS 3000
+#define HARD_PRESS_MS 30000
+
+enum {
+    STATE_IDLE = 0,
+    STATE_HARD_PRESS,
+    STATE_MOVE_DOWN,
+    STATE_MOVE_UP
+};
+
+volatile uint run_ms = 0;
+uchar state = STATE_IDLE;
+
+bit is_near_ground(void)
+{
+    return IR_NEAR == 0;
+}
+
+bit top_limit_on(void)
+{
+    return LIM_TOP == 0;
+}
+
+bit bottom_limit_on(void)
+{
+    return LIM_BOTTOM == 0;
+}
+
+bit hard_mode_on(void)
+{
+    return MODE_HARD == 0;
+}
+
+void motor_stop(void)
+{
+    MOTOR_EN = 0;
+    MOTOR_IN1 = 0;
+    MOTOR_IN2 = 0;
+}
+
+void motor_down(void)
+{
+    MOTOR_IN1 = 1;
+    MOTOR_IN2 = 0;
+    MOTOR_EN = 1;
+}
+
+void motor_up(void)
+{
+    MOTOR_IN1 = 0;
+    MOTOR_IN2 = 1;
+    MOTOR_EN = 1;
+}
+
+void io_init(void)
+{
+    IR_NEAR = 1;
+    LIM_TOP = 1;
+    LIM_BOTTOM = 1;
+    MODE_HARD = 1;
+    motor_stop();
+}
+
+void timer0_init(void)
+{
+    TMOD &= 0xF0;
+    TMOD |= 0x01;
+    TH0 = TIMER0_H;
+    TL0 = TIMER0_L;
+    ET0 = 1;
+    TR0 = 1;
+}
+
+void reset_timer(void)
+{
+    EA = 0;
+    run_ms = 0;
+    EA = 1;
+}
+
+void timer0_isr(void) interrupt 1
+{
+    TH0 = TIMER0_H;
+    TL0 = TIMER0_L;
+
+    if (run_ms &lt; 60000) {
+        run_ms++;
+    }
+}
+
+void enter_state(uchar next_state)
+{
+    state = next_state;
+    reset_timer();
+
+    if (state == STATE_MOVE_DOWN || state == STATE_HARD_PRESS) {
+        motor_down();
+    } else if (state == STATE_MOVE_UP) {
+        motor_up();
+    } else {
+        motor_stop();
+    }
+}
+
+void main(void)
+{
+    io_init();
+    timer0_init();
+    EA = 1;
+
+    while (1) {
+        if (!is_near_ground()) {
+            enter_state(STATE_IDLE);
+            continue;
+        }
+
+        switch (state) {
+        case STATE_IDLE:
+            if (hard_mode_on()) {
+                enter_state(STATE_HARD_PRESS);
+            } else {
+                enter_state(STATE_MOVE_DOWN);
+            }
+            break;
+
+        case STATE_HARD_PRESS:
+            if (run_ms &gt;= HARD_PRESS_MS) {
+                enter_state(STATE_MOVE_UP);
+            }
+            break;
+
+        case STATE_MOVE_DOWN:
+            if (bottom_limit_on() || run_ms &gt;= STROKE_TIMEOUT_MS) {
+                enter_state(STATE_MOVE_UP);
+            }
+            break;
+
+        case STATE_MOVE_UP:
+            if (top_limit_on() || run_ms &gt;= STROKE_TIMEOUT_MS) {
+                enter_state(STATE_MOVE_DOWN);
+            }
+            break;
+
+        default:
+            enter_state(STATE_IDLE);
+            break;
+        }
+    }
+}</code></pre>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span>全站约 2,400 字 / 慢慢写，不着急。</span>
+      <nav aria-label="页脚链接">
+        <a href="../../privacy-policy/index.html">Privacy</a>
+        <a href="../../copyright-statement/index.html">Copyright</a>
+        <a href="../../now/index.html">Now</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
