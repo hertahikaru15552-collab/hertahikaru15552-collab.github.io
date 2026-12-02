@@ -75,3 +75,19 @@ if (codeModules && window.SMART_CAR_CODE_SECTIONS) {
     </details>
   `).join("");
 }
+
+// Start project covers on first view. Native controls remain available for replay.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const coverObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        const video = entry.target;
+        coverObserver.unobserve(video);
+        if (video.paused && video.currentTime === 0) {
+          video.play().catch(() => {});
+        }
+      }
+    }
+  }, { threshold: 0.35 });
+  document.querySelectorAll('video[data-project-cover]').forEach((video) => coverObserver.observe(video));
+}
