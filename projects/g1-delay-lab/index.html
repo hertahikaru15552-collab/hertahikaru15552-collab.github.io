@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="同样延迟 40 ms，双脚支撑、快速转身和单脚落地受到的影响不同。以原始动作时钟评分，观察提前读取参考动作能挽回多少跟踪误差。">
+  <meta name="description" content="在 MuJoCo 中给 G1 的关节指令加入延迟，用 C++ 前移参考窗口，比较双脚支撑、转身和单脚落地时的跟踪误差。">
   <title>G1 人形机器人全身动作跟踪与延迟补偿 · Hauntuuu</title>
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../../assets/styles.css">
@@ -32,9 +32,10 @@
     </nav>
   </header>
 
-  <main class="main project-main"><article class="project-detail"><header class="project-hero"><figure class="experiment-media"><video style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="../../assets/projects/g1-delay-lab/poster.jpg" aria-label="G1 人形机器人全身动作跟踪与延迟补偿"><source src="../../assets/projects/g1-delay-lab/demo.mp4" type="video/mp4"></video><figcaption>三栏同步回放零额外延迟、延迟无补偿和参考前移三个工况。画面标注各段的仿真时刻和回放速度。 <a href="../../assets/projects/g1-delay-lab/demo.mp4">打开视频</a></figcaption></figure><div class="project-hero-copy"><span class="project-kicker">人形机器人 · MuJoCo / ONNX</span><h1>G1 人形机器人全身动作跟踪与延迟补偿</h1><p>同样延迟 40 ms，双脚支撑、快速转身和单脚落地受到的影响不同。以原始动作时钟评分，观察提前读取参考动作能挽回多少跟踪误差。</p><p><a href="https://github.com/hertahikaru15552-collab/g1-delay-lab">在 GitHub 查看源码与评测记录 ↗</a></p></div></header><section class="project-section"><h2>逐帧校核基线</h2><p>冻结策略以 50 Hz 更新，关节伺服以 1 kHz 运行。未加额外延迟时，连续 1,096 个策略步的 36 维广义位置与上游基线逐帧一致。</p></section>
+  <main class="main project-main"><article class="project-detail"><header class="project-hero"><figure class="experiment-media"><video style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="../../assets/projects/g1-delay-lab/poster.jpg" aria-label="G1 人形机器人全身动作跟踪与延迟补偿"><source src="../../assets/projects/g1-delay-lab/demo.mp4" type="video/mp4"></video><figcaption>三栏同步回放零额外延迟、延迟无补偿和参考前移三个工况。画面标注各段的仿真时刻和回放速度。 <a href="../../assets/projects/g1-delay-lab/demo.mp4">打开视频</a></figcaption></figure><div class="project-hero-copy"><span class="project-kicker">人形机器人 · MuJoCo / ONNX</span><h1>G1 人形机器人全身动作跟踪与延迟补偿</h1><p>在 MuJoCo 中给 G1 的关节指令加入延迟，用 C++ 前移参考窗口，比较双脚支撑、转身和单脚落地时的跟踪误差。</p><p><a href="https://github.com/hertahikaru15552-collab/g1-delay-lab">在 GitHub 查看源码与评测记录 ↗</a></p></div></header><section class="project-section"><h2>逐帧校核基线</h2><p>冻结策略以 50 Hz 更新，关节伺服以 1 kHz 运行。未加额外延迟时，连续 1,096 个策略步的 36 维广义位置与上游基线逐帧一致。</p></section>
 <section class="project-section"><h2>补偿在何时有效</h2><p>先用 20 ms 工况选参，再验证 40 ms 工况。单脚落地时，29 个关节的跟踪 RMSE 从 0.5421 降至 0.5219 rad，下降 3.73%。同一方法在快速转身时下降 1.62%，双脚支撑时增加 0.76%。</p><figure class="experiment-media"><a href="../../assets/projects/g1-delay-lab/paired.png"><img loading="lazy" src="../../assets/projects/g1-delay-lab/paired.png" alt="同一参考时刻的延迟与参考前移配对结果。"></a><figcaption>同一参考时刻的延迟与参考前移配对结果。</figcaption></figure></section>
 <section class="project-section"><h2>80 ms 的失稳边界</h2><p>无补偿落地时，姿态告警、首次关节力矩饱和与跌倒分别出现在 14.540、14.583 和 14.960 s。参考前移使右脚提前承重 13 ms，两组最终均跌倒。</p><figure class="experiment-media"><a href="../../assets/projects/g1-delay-lab/landing_failure.png"><img loading="lazy" src="../../assets/projects/g1-delay-lab/landing_failure.png" alt="80 ms 单脚落地工况的失稳时序。"></a><figcaption>80 ms 单脚落地工况的失稳时序。</figcaption></figure></section>
+<section class="project-section"><h2>C++ 关节控制与基线复验</h2><p>C++ 内核以 1 kHz 计算 29 个关节的 PD 力矩和限幅，并在策略周期处理延迟指令和参考插值。Python 驱动 MuJoCo 与冻结策略，记录接触和跟踪误差。重跑 32 组仿真后，零延迟的 1,096 帧广义位置与上游逐项一致，42 行配对统计与归档相同。</p><p><a href="https://github.com/hertahikaru15552-collab/g1-delay-lab/blob/main/native/control.cpp">查看关节控制源码 ↗</a></p></section>
 </article></main>
 
   <footer class="footer">
