@@ -10,7 +10,6 @@ window.BLOG_SEARCH_DATA = [
   {"title": "G1 人形机器人全身动作跟踪与延迟补偿", "summary": "在 MuJoCo 中给 G1 的关节指令加入延迟，用 C++ 前移参考窗口，比较双脚支撑、转身和单脚落地时的跟踪误差。", "tags": ["G1", "人形机器人", "延迟补偿", "MuJoCo", "C++17"], "url": "../projects/g1-delay-lab/index.html"},
   {"title": "LIBERO 双视角机械臂抓放智能体", "summary": "外部相机定位目标，腕部相机校正抓放位置。C++ 根据位姿误差生成机械臂与夹爪的七维动作。", "tags": ["LIBERO", "抓放", "双相机", "具身智能", "C++17"], "url": "../projects/libero-dual-view-agent/index.html"},
   {"title": "Booster Champion 3v3 机器人足球", "summary": "行为树分配抢球、接应和补位。C++ 根据球员位姿和场上障碍计算行走方向、前进速度和避让动作。", "tags": ["Booster", "3v3", "机器人足球", "行为树", "C++17"], "url": "../projects/booster-3v3-soccer/index.html"},
-  {"title": "H-Bot 机器人拳击赛事回放与评测", "summary": "用 Python 按参赛模型与红蓝方核对回放，统计各版本的胜平负、得分及跌倒次数。", "tags": ["H-Bot", "机器人拳击", "回放", "赛事评测", "Python"], "url": "../projects/hbot-replay-analysis/index.html"},
   {"title": "F1 赛车车轮中央锁止结构设计与疲劳评估", "summary": "四零件装配在轴向力、径向力和扭矩联合作用下，轴尾是基准方案最先累积疲劳损伤的部位。课程设计比较了局部改型的收益和代价。", "tags": ["赛车车轮", "SolidWorks", "ANSYS", "疲劳"], "url": "../projects/wheel-center-lock/index.html"},
   {
     title: "直注式玉米秸秆粉碎深埋还田机设计",
