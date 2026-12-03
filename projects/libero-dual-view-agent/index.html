@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="机械臂读取英文指令，从桌面干扰物中辨认目标，用腕部相机校正接近与放置动作。">
+  <title>LIBERO 双视角机械臂抓放智能体 · Hauntuuu</title>
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+<style>
+    .experiment-media { margin: 0; display: grid; gap: .55rem; }
+    .experiment-media :is(img,video) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+    .experiment-media figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.6; }
+    .project-hero .experiment-media, .project-hero-copy { min-width: 0; } .project-hero h1 { text-wrap: balance; }
+    .project-section a { text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../index.html">项目</a></li>
+        <li><a href="../../tags/index.html">标签</a></li>
+        <li><a href="../../friends/index.html">朋友</a></li>
+        <li><a href="../../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main project-main"><article class="project-detail"><header class="project-hero"><figure class="experiment-media"><video style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="../../assets/projects/libero-dual-view-agent/poster.jpg" aria-label="LIBERO 双视角机械臂抓放智能体"><source src="../../assets/projects/libero-dual-view-agent/demo.mp4" type="video/mp4"></video><figcaption>黑碗放盘的双视角演示。左侧是外部视角，右侧是腕部相机，下方显示操作阶段和完成状态。 <a href="../../assets/projects/libero-dual-view-agent/demo.mp4">打开视频</a></figcaption></figure><div class="project-hero-copy"><span class="project-kicker">具身智能 · 双相机视觉</span><h1>LIBERO 双视角机械臂抓放智能体</h1><p>机械臂读取英文指令，从桌面干扰物中辨认目标，用腕部相机校正接近与放置动作。</p><p><a href="https://github.com/hertahikaru15552-collab/libero-dual-view-agent">在 GitHub 查看源码与评测记录 ↗</a></p></div></header><section class="project-section"><h2>从选对物体到放稳</h2><p>IK 队在 2026 年无界杯 C 题中使用外部相机定位物体与空间参照，通过腕部图像复核碗沿、罐盖和放置位置。控制器结合末端位姿与夹爪开度，逐步输出七维动作。</p></section>
+<section class="project-section"><h2>如何判定完成</h2><p>严格验收要求整局只抓指定对象，最后连续 15 帧目标成立、夹爪张开且未持物，并由策略自行确认。黑碗、单罐、双罐三个公开布局分别在 426、410、740 步通过。</p></section>
+<section class="project-section"><h2>指令改写与陌生布局</h2><p>两个冻结版本在同一初态和预算下完成 31 组、62 局配对。历史同义改写由 0/4 提升到 4/4。三个新布局两版均完成 2/3，其中一局无法可靠判定碗与参照物的关系，机械臂张爪停止。</p></section>
+</article></main>
+
+  <footer class="footer">
+    <div>
+      <span>Hauntuuu · 项目记录</span>
+      <nav aria-label="页脚链接">
+        <a href="../../privacy-policy/index.html">Privacy</a>
+        <a href="../../copyright-statement/index.html">Copyright</a>
+        <a href="../../now/index.html">Now</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

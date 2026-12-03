@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="四零件装配在轴向力、径向力和扭矩联合作用下，轴尾是基准方案最先累积疲劳损伤的部位。课程设计比较了局部改型的收益和代价。">
+  <title>F1 赛车车轮中央锁止结构设计与疲劳评估 · Hauntuuu</title>
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+<style>
+    .experiment-media { margin: 0; display: grid; gap: .55rem; }
+    .experiment-media :is(img,video) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+    .experiment-media figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.6; }
+    .project-hero .experiment-media, .project-hero-copy { min-width: 0; } .project-hero h1 { text-wrap: balance; }
+    .project-section a { text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../index.html">项目</a></li>
+        <li><a href="../../tags/index.html">标签</a></li>
+        <li><a href="../../friends/index.html">朋友</a></li>
+        <li><a href="../../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main project-main"><article class="project-detail"><header class="project-hero"><figure class="experiment-media"><a href="../../assets/projects/wheel-center-lock/plate-01.png"><img loading="lazy" src="../../assets/projects/wheel-center-lock/plate-01.png" alt="四零件分解图，展示车轴、车轮、中央螺母与平键。"></a><figcaption>四零件分解图，展示车轴、车轮、中央螺母与平键。</figcaption></figure><div class="project-hero-copy"><span class="project-kicker">机械结构 · 有限元与疲劳</span><h1>F1 赛车车轮中央锁止结构设计与疲劳评估</h1><p>四零件装配在轴向力、径向力和扭矩联合作用下，轴尾是基准方案最先累积疲劳损伤的部位。课程设计比较了局部改型的收益和代价。</p><p><a href="../../assets/projects/wheel-center-lock/report.pdf">阅读课程报告（PDF，6 页）</a></p></div></header><section class="project-section"><h2>从轴尾热点到结构改型</h2><p>轴尾承载段外径从 90 mm 增至 104 mm，车轴、螺母和平键的合计质量增加 1.47 kg（5.96%）。疲劳热点从轴尾固定端外缘移至前轴肩圆角。</p><figure class="experiment-media"><a href="../../assets/projects/wheel-center-lock/plate-02.png"><img loading="lazy" src="../../assets/projects/wheel-center-lock/plate-02.png" alt="装配剖面与传力位置。"></a><figcaption>装配剖面与传力位置。</figcaption></figure><figure class="experiment-media"><a href="../../assets/projects/wheel-center-lock/plate-03.png"><img loading="lazy" src="../../assets/projects/wheel-center-lock/plate-03.png" alt="轴尾与轮毂改型前后对照。"></a><figcaption>轴尾与轮毂改型前后对照。</figcaption></figure></section>
+<section class="project-section"><h2>静强度与网格收敛</h2><p>改型方案末两级网格位移变化为 0.43%。前轴肩与键槽同点应力变化分别为 8.27%、5.26%，均超过预设 5% 限值。95% 分位载荷下峰值为 565.92 MPa，高于 550 MPa 的屈服参考值。</p><figure class="experiment-media"><a href="../../assets/projects/wheel-center-lock/plate-05.png"><img loading="lazy" src="../../assets/projects/wheel-center-lock/plate-05.png" alt="末级网格的静力热点。"></a><figcaption>末级网格的静力热点。</figcaption></figure></section>
+<section class="project-section"><h2>同一载荷谱下的寿命估算</h2><p>在每圈 1,000 次外载、保持锁紧且保留钢件拉伸平均应力的假设下，名义预测寿命从约 496 圈增加到约 55,608 圈。改型危险点的应力增量重构误差为 34.05%，寿命数值对接触路径敏感。</p><figure class="experiment-media"><a href="../../assets/projects/wheel-center-lock/plate-04.png"><img loading="lazy" src="../../assets/projects/wheel-center-lock/plate-04.png" alt="随机载荷谱的前八次脉冲。"></a><figcaption>随机载荷谱的前八次脉冲。</figcaption></figure><figure class="experiment-media"><a href="../../assets/projects/wheel-center-lock/plate-06.png"><img loading="lazy" src="../../assets/projects/wheel-center-lock/plate-06.png" alt="疲劳损伤与循环应力幅。"></a><figcaption>疲劳损伤与循环应力幅。</figcaption></figure></section>
+<section class="project-section"><h2>课程计算结果</h2><p><a href="../../assets/projects/wheel-center-lock/design-comparison.csv">同谱强度、寿命与质量对比</a> · <a href="../../assets/projects/wheel-center-lock/contact-sensitivity.csv">接触路径敏感性</a> · <a href="../../assets/projects/wheel-center-lock/fatigue-cycles.csv">V5 循环损伤明细</a></p></section></article></main>
+
+  <footer class="footer">
+    <div>
+      <span>Hauntuuu · 项目记录</span>
+      <nav aria-label="页脚链接">
+        <a href="../../privacy-policy/index.html">Privacy</a>
+        <a href="../../copyright-statement/index.html">Copyright</a>
+        <a href="../../now/index.html">Now</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

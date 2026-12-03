@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用平台回放核对参赛版本、比分和跌倒事件，再用固定对局比较候选版本。">
+  <title>H-Bot 机器人拳击赛事回放与评测 · Hauntuuu</title>
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+<style>
+    .experiment-media { margin: 0; display: grid; gap: .55rem; }
+    .experiment-media :is(img,video) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+    .experiment-media figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.6; }
+    .project-hero .experiment-media, .project-hero-copy { min-width: 0; } .project-hero h1 { text-wrap: balance; }
+    .project-section a { text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../index.html">项目</a></li>
+        <li><a href="../../tags/index.html">标签</a></li>
+        <li><a href="../../friends/index.html">朋友</a></li>
+        <li><a href="../../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main project-main"><article class="project-detail"><header class="project-hero"><figure class="experiment-media"><video style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="../../assets/projects/hbot-replay-analysis/poster.jpg" aria-label="H-Bot 机器人拳击赛事回放与评测"><source src="../../assets/projects/hbot-replay-analysis/demo.mp4" type="video/mp4"></video><figcaption>提交 302 的官方仿真录像，蓝方为 Alain。录像与后续版本的本地评测分别记录。 <a href="../../assets/projects/hbot-replay-analysis/demo.mp4">打开视频</a></figcaption></figure><div class="project-hero-copy"><span class="project-kicker">人形机器人竞赛 · 对局统计</span><h1>H-Bot 机器人拳击赛事回放与评测</h1><p>用平台回放核对参赛版本、比分和跌倒事件，再用固定对局比较候选版本。</p><p><a href="https://github.com/hertahikaru15552-collab/hbot-replay-analysis">在 GitHub 查看源码与评测记录 ↗</a></p></div></header><section class="project-section"><h2>先核对录像属于哪个版本</h2><p>参赛反馈包含 8 份 HDF5 回放，均对应旧提交 302。此处展示其中一场的平台录像。版本身份、对手与红蓝方次序共同决定一条比分记录属于哪场对照。</p></section>
+<section class="project-section"><h2>同一套对局怎样计分</h2><p>离线工具按模型 SHA-256 与红蓝方顺序归并比分，检查冲突记录、重复记录和自对局。公开样例包含第二轮 54 条已核实记录，可复算各版本的胜平负、得分与跌倒数。</p></section>
+<section class="project-section"><h2>后续版本结果</h2><p>推荐版在同机 16 场标准测试中取得 5 胜、7 平、4 负，己方零跌倒。另有 4 场边界测试独立记录。</p></section>
+</article></main>
+
+  <footer class="footer">
+    <div>
+      <span>Hauntuuu · 项目记录</span>
+      <nav aria-label="页脚链接">
+        <a href="../../privacy-policy/index.html">Privacy</a>
+        <a href="../../copyright-statement/index.html">Copyright</a>
+        <a href="../../now/index.html">Now</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

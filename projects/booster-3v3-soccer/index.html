@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="两名外场球员与一名门将在同一行为树框架下决定谁去处理球、谁接应，以及门将出击时谁回撤。">
+  <title>Booster Champion 3v3 机器人足球 · Hauntuuu</title>
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+<style>
+    .experiment-media { margin: 0; display: grid; gap: .55rem; }
+    .experiment-media :is(img,video) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+    .experiment-media figcaption { color: var(--secondary); font-size: .94rem; line-height: 1.6; }
+    .project-hero .experiment-media, .project-hero-copy { min-width: 0; } .project-hero h1 { text-wrap: balance; }
+    .project-section a { text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../index.html">项目</a></li>
+        <li><a href="../../tags/index.html">标签</a></li>
+        <li><a href="../../friends/index.html">朋友</a></li>
+        <li><a href="../../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main project-main"><article class="project-detail"><header class="project-hero"><figure class="experiment-media"><video style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="../../assets/projects/booster-3v3-soccer/poster.jpg" aria-label="Booster Champion 3v3 机器人足球"><source src="../../assets/projects/booster-3v3-soccer/demo.mp4" type="video/mp4"></video><figcaption>预选赛 E 版对局节选，Alain 最终以 2–1 获胜。画面保留比赛钟、比分和整个场地。 <a href="../../assets/projects/booster-3v3-soccer/demo.mp4">打开视频</a></figcaption></figure><div class="project-hero-copy"><span class="project-kicker">多机器人协作 · 仿真足球</span><h1>Booster Champion 3v3 机器人足球</h1><p>两名外场球员与一名门将在同一行为树框架下决定谁去处理球、谁接应，以及门将出击时谁回撤。</p><p><a href="https://github.com/hertahikaru15552-collab/booster-3v3-soccer">在 GitHub 查看源码与评测记录 ↗</a></p></div></header><section class="project-section"><h2>三台机器人怎样分工</h2><p>球队综合转向、位移和绕障估算到球时间，用角色保持时间减少两台外场来回交换抢球职责。门将出击时，外场球员回撤补位。</p></section>
+<section class="project-section"><h2>用比赛结果决定是否换版</h2><p>第十轮完成 72 场本地自然终场。首批固定版本对照中，实验版和基线各对默认 AI 取得 4/12 胜，项目据此保留基线。官网预选录像记录了参赛队的另一场 2–1 胜局。</p><p><a href="../../assets/projects/booster-3v3-soccer/match.mp4">观看比赛长版（10 分 50 秒，只保留球场画面）</a></p></section>
+<section class="project-section"><h2>源码对应的版本</h2><p>公开代码来自第十五轮 v2t（0.1.48），包含战术决策、行为树和 145 项离线测试。封面回放记录的是较早的预选版本 E。</p></section>
+</article></main>
+
+  <footer class="footer">
+    <div>
+      <span>Hauntuuu · 项目记录</span>
+      <nav aria-label="页脚链接">
+        <a href="../../privacy-policy/index.html">Privacy</a>
+        <a href="../../copyright-statement/index.html">Copyright</a>
+        <a href="../../now/index.html">Now</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
