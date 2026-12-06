@@ -1,4 +1,5 @@
 window.BLOG_SEARCH_DATA = [
+{"title": "RoboGuard · 机器人力矩护栏与载荷诊断", "summary": "在 UR5e 机械臂与 Go2 四足机器人的 174 次仿真闭环中，对比原始指令、静态限幅和力矩护栏。打开诊断台可查看故障发生前后的力矩波形、跟踪误差与机械载荷。", "tags": ["RoboGuard", "UR5e", "Go2", "C++20", "ROS 2", "MuJoCo", "力矩护栏", "机械载荷"], "url": "../roboguard/"},
 {"title": "Go2 四足机器人运动控制仿真与抗扰验证", "summary": "对照三档 MPC 求解频率，测量速度跟踪、侧推恢复，以及规划延迟对闭环运行的影响。", "tags": ["Go2", "MuJoCo", "MPC", "ROS 2", "acados", "四足机器人"], "url": "../projects/go2-mpc-validation/index.html"},
 {"title": "UR5e 机械臂轨迹跟踪与运动控制验证", "summary": "用画圆轨迹测量末端误差，用单关节扰动检验雅可比近似，并对照奇异位形附近的控制表现。", "tags": ["UR5e", "MuJoCo", "雅可比", "奇异位形", "机械臂", "C++"], "url": "../projects/ur5e-motion-control/index.html"},
   {
