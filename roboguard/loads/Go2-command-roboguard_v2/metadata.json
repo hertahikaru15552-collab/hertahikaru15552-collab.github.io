@@ -1,0 +1,112 @@
+{
+  "source": "artifacts/stage8_wasm/Go2/runs/trot--extreme--roboguard_v2/telemetry.csv",
+  "load_kind": "joint_command",
+  "coordinate_frame": "positive MJCF joint axes",
+  "reference_point": "each revolute joint origin",
+  "channel_units": {
+    "t": "s",
+    "tau_safe_0_Nm": "N·m",
+    "tau_safe_1_Nm": "N·m",
+    "tau_safe_2_Nm": "N·m",
+    "tau_safe_3_Nm": "N·m",
+    "tau_safe_4_Nm": "N·m",
+    "tau_safe_5_Nm": "N·m",
+    "tau_safe_6_Nm": "N·m",
+    "tau_safe_7_Nm": "N·m",
+    "tau_safe_8_Nm": "N·m",
+    "tau_safe_9_Nm": "N·m",
+    "tau_safe_10_Nm": "N·m",
+    "tau_safe_11_Nm": "N·m"
+  },
+  "requested_window_s": [
+    1.839,
+    1.939
+  ],
+  "sampled_window_s": [
+    1.839,
+    1.939
+  ],
+  "samples": 101,
+  "sampling_rate_Hz": 999.9999999999991,
+  "effective_sampling_rate_Hz": 999.9999999999991,
+  "uniform_sampling": true,
+  "peak_by_absolute_value": {
+    "tau_safe_0_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_1_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_2_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_3_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_4_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_5_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_6_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_7_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_8_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_9_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_10_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "tau_safe_11_Nm": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    }
+  },
+  "time_basis": "original timestamps, no resampling",
+  "loads_csv_sha256": "9453b9be7fc18295e922a94be0f1ae7842387b1ca7c16d497233ccf671c79b32",
+  "trial": "trot--extreme--roboguard_v2",
+  "joint_order": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf"
+  ]
+}

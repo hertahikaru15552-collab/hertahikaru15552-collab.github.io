@@ -10,10 +10,10 @@ RG.charts=(()=>{
     while(lo<hi){const mid=(lo+hi)>>1;if(points[mid][0]<index)lo=mid+1;else hi=mid;}
     return lo && index-points[lo-1][0]<points[lo][0]-index?points[lo-1]:points[lo];
   }
-  function wave(el,c,key,joint,unit,{dark=false,start=0,end=c.time.length-1}={}) {
+  function wave(el,c,key,joint,unit,{dark=false,start=0,end=c.time.length-1,visible=modes,bandMode="roboguard_v2"}={}) {
     const w=800,h=dark?235:290,l=62,r=18,top=20,bottom=h-34;
     const t0=c.time[start],t1=c.time[end]+c.dt;
-    const series=modes.map(m=>{
+    const series=visible.map(m=>{
       const channel=c.modes[m][key];
       const points=(key==="torque"||key==="slew")?channel[joint]:channel;
       return points.filter(p=>p[0]>=start&&p[0]<=end);
@@ -25,7 +25,7 @@ RG.charts=(()=>{
     const y=v=>bottom-(bottom-top)*(v-ymin)/(ymax-ymin);
     const colors=dark?RG.darkPalette:RG.palette;
     let body=txt(l,12,unit)+txt(w-r,h-3,"t / s","end");
-    for(const [a,b,state] of c.bands){
+    for(const [a,b,state] of c.bandsByMode[bandMode]){
       const s=Math.max(a,t0),e=Math.min(b,t1);
       if(e>s)body+=rect(x(s),top,x(e)-x(s),bottom-top,dark?["#293d59","#39465b","#1d3e6a","#504336","#394368","#54393c"][state]:bandColors[state]);
     }
@@ -40,19 +40,19 @@ RG.charts=(()=>{
     }
     series.forEach((points,i)=>{
       const d=points.map(([k,v],j)=>`${j?"L":"M"}${x(c.time[k]).toFixed(2)},${y(v).toFixed(2)}`).join(" ");
-      body+=`<path d="${d}" stroke="${colors[modes[i]]}" stroke-width="${i===1?1.9:1.5}" ${i===1?'stroke-dasharray="4 3"':""} fill="none" vector-effect="non-scaling-stroke"/>`;
+      body+=`<path d="${d}" stroke="${colors[visible[i]]}" stroke-width="${i===1?1.9:1.5}" ${i===1?'stroke-dasharray="4 3"':""} fill="none" vector-effect="non-scaling-stroke"/>`;
     });
     body+=`<line class="cursor" y1="${top}" y2="${bottom}" stroke="currentColor" stroke-dasharray="2 2" visibility="hidden"/>`;
-    el.innerHTML=svg(w,h,"三模式时序 · "+unit,body)+`<div class="plot-read" aria-live="off"></div>`;
+    el.innerHTML=svg(w,h,"多模式时序 · "+unit,body)+`<div class="plot-read" aria-live="off"></div>`;
     let k=start;
     const chart=el.querySelector("svg"),cursor=el.querySelector(".cursor"),read=el.querySelector(".plot-read");
     function update(i) {
       k=Math.max(start,Math.min(end,i));
       const t=c.time[k];cursor.setAttribute("x1",x(t));cursor.setAttribute("x2",x(t));cursor.setAttribute("visibility","visible");
-      const state=c.bands.find(([a,b])=>t>=a&&t<b);
+      const state=c.bandsByMode[bandMode].find(([a,b])=>t>=a&&t<b);
       read.textContent=`t ${fmt(t)} s · ${states[state?.[2]??0]}　`+series.map((p,j)=>{
         const sample=nearest(p,k);
-        return `${names[modes[j]]} ${fmt(sample[1],2)} @ ${fmt(c.time[sample[0]])}s`;
+        return `${names[visible[j]]} ${fmt(sample[1],2)} @ ${fmt(c.time[sample[0]])}s`;
       }).join("　");
     }
     chart.setAttribute("tabindex","0");

@@ -1,0 +1,112 @@
+{
+  "source": "artifacts/stage4_go2/runs/trot--extreme--clamp_only/telemetry.csv",
+  "load_kind": "joint_applied",
+  "coordinate_frame": "positive MJCF joint axes",
+  "reference_point": "each revolute joint origin",
+  "channel_units": {
+    "t": "s",
+    "tau_applied_0_Nm": "N·m",
+    "tau_applied_1_Nm": "N·m",
+    "tau_applied_2_Nm": "N·m",
+    "tau_applied_3_Nm": "N·m",
+    "tau_applied_4_Nm": "N·m",
+    "tau_applied_5_Nm": "N·m",
+    "tau_applied_6_Nm": "N·m",
+    "tau_applied_7_Nm": "N·m",
+    "tau_applied_8_Nm": "N·m",
+    "tau_applied_9_Nm": "N·m",
+    "tau_applied_10_Nm": "N·m",
+    "tau_applied_11_Nm": "N·m"
+  },
+  "requested_window_s": [
+    1.839,
+    1.939
+  ],
+  "sampled_window_s": [
+    1.839,
+    1.939
+  ],
+  "samples": 101,
+  "sampling_rate_Hz": 999.9999999999991,
+  "effective_sampling_rate_Hz": 999.9999999999991,
+  "uniform_sampling": true,
+  "peak_by_absolute_value": {
+    "tau_applied_0_Nm": {
+      "time_s": 1.839,
+      "value": 18.355439149506502,
+      "absolute_value": 18.355439149506502
+    },
+    "tau_applied_1_Nm": {
+      "time_s": 1.905,
+      "value": 21.0,
+      "absolute_value": 21.0
+    },
+    "tau_applied_2_Nm": {
+      "time_s": 1.839,
+      "value": -31.837675583111807,
+      "absolute_value": 31.837675583111807
+    },
+    "tau_applied_3_Nm": {
+      "time_s": 1.839,
+      "value": 21.0,
+      "absolute_value": 21.0
+    },
+    "tau_applied_4_Nm": {
+      "time_s": 1.839,
+      "value": 21.0,
+      "absolute_value": 21.0
+    },
+    "tau_applied_5_Nm": {
+      "time_s": 1.84,
+      "value": 38.0,
+      "absolute_value": 38.0
+    },
+    "tau_applied_6_Nm": {
+      "time_s": 1.936,
+      "value": 13.500544899902591,
+      "absolute_value": 13.500544899902591
+    },
+    "tau_applied_7_Nm": {
+      "time_s": 1.936,
+      "value": -10.22390111868709,
+      "absolute_value": 10.22390111868709
+    },
+    "tau_applied_8_Nm": {
+      "time_s": 1.93,
+      "value": -24.889558044866757,
+      "absolute_value": 24.889558044866757
+    },
+    "tau_applied_9_Nm": {
+      "time_s": 1.869,
+      "value": -12.808811609272945,
+      "absolute_value": 12.808811609272945
+    },
+    "tau_applied_10_Nm": {
+      "time_s": 1.839,
+      "value": -21.0,
+      "absolute_value": 21.0
+    },
+    "tau_applied_11_Nm": {
+      "time_s": 1.857,
+      "value": -38.0,
+      "absolute_value": 38.0
+    }
+  },
+  "time_basis": "original timestamps, no resampling",
+  "loads_csv_sha256": "30d9b59828967d8c3c921d804a44fbaa16be684eb8a3bc80e03d5f750744538e",
+  "trial": "trot--extreme--clamp_only",
+  "joint_order": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf"
+  ]
+}

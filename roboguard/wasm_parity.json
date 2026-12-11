@@ -1,0 +1,61 @@
+{
+  "frames": 500,
+  "axisSamples": 7820,
+  "sessions": [
+    {
+      "model": "UR5e",
+      "dof": 6,
+      "frames": 167,
+      "flags": 213984,
+      "states": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reset_verified": true
+    },
+    {
+      "model": "Go2",
+      "dof": 12,
+      "frames": 167,
+      "flags": 213984,
+      "states": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reset_verified": true
+    },
+    {
+      "model": "G1",
+      "dof": 29,
+      "frames": 166,
+      "flags": 213984,
+      "states": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reset_verified": true
+    }
+  ],
+  "discrete_matches": 500,
+  "max_errors": {
+    "tau_safe": 0,
+    "dtau_dt": 0,
+    "hocbf_margin_min": 0,
+    "hocbf_slack": 0
+  },
+  "max_error": 0,
+  "tolerance": 1e-9,
+  "golden_sha256": "0ec1c954ea4939572470be003593476a2e7f08f94ce0a8b94ffbd83c247861ef",
+  "module_sha256": "f516c0cafadff3970a69e6d0c8688b21b8e2ea0a3254061ee58e1815e0d1018b",
+  "runtime": "v24.19.0",
+  "arch": "x64"
+}

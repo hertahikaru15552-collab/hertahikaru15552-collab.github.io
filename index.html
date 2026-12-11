@@ -47,11 +47,20 @@
         <a href="projects/index.html">全部项目</a>
       </div>
       <article class="entry project-entry">
+        <a href="go2-wbc/">
+          <img class="entry-media" width="1440" height="900" style="height:auto;aspect-ratio:auto" src="assets/projects/go2-wbc/dashboard.png" alt="Go2 四足全栈实测台中的状态估计、地形波形与步态对照">
+          <span class="project-kicker">四足运动控制 · C++20 / EKF / MPC / WBC</span>
+          <h3>Go2-WBC-CPP · 四足纯 C++20 运动控制全栈实测台</h3>
+          <p>用纯 C++20 实现浮动基动力学、零堆分配 ADMM-QP、打滑自适应 EKF、200 Hz SRBD-MPC 与 500 Hz 全动力学 WBC-QP。166 组闭环覆盖地形与负重扰动，其中斜坡、台阶、起伏路与冰面完成 35/36 组。打开可切换地形波形与开源步态对照。</p>
+        </a>
+      </article>
+
+      <article class="entry project-entry">
         <a href="roboguard/">
-          <img class="entry-media" width="1424" height="905" style="height:auto;aspect-ratio:auto" src="assets/projects/roboguard/dashboard.png" alt="RoboGuard 诊断台中的 Go2 力矩波形与双机型测试结果">
-          <span class="project-kicker">运动控制 · C++20 / ROS 2</span>
-          <h3>RoboGuard · 机器人力矩护栏与载荷诊断</h3>
-          <p>在 UR5e 机械臂与 Go2 四足机器人的 174 次仿真闭环中，对比原始指令、静态限幅和力矩护栏。打开诊断台可查看故障发生前后的力矩波形、跟踪误差与机械载荷。</p>
+          <img class="entry-media" width="1440" height="900" style="height:auto;aspect-ratio:auto" src="assets/projects/roboguard/dashboard.png" alt="RoboGuard 三机型实时诊断台与浏览器 C++20 内核实验">
+          <span class="project-kicker">运动控制 · C++20 / HOCBF-QP / WASM / ROS 2</span>
+          <h3>RoboGuard v2.0 · 跨机型力矩护栏与浏览器实时核</h3>
+          <p>同一份 C++20 零堆分配力矩护栏接入 UR5e、Go2 与 G1，完成 352 组闭环。用二阶 HOCBF-QP 约束力矩，以雨流计数分析相对疲劳载荷。在浏览器拖动滑块，即可运行编译为 WebAssembly 的 C++20 内核，观察相平面安全包络。</p>
         </a>
       </article>
       <article class="entry project-entry"><video class="entry-media" data-project-cover controls muted playsinline preload="none" width="960" height="540" style="width:100%;height:auto;aspect-ratio:16/9" poster="assets/projects/go2-mpc-validation/cover.jpg" aria-label="Go2 平地速度阶跃仿真"><source src="assets/projects/go2-mpc-validation/cover.mp4" type="video/mp4"><a href="assets/projects/go2-mpc-validation/cover.mp4">Go2 平地速度阶跃仿真</a></video>

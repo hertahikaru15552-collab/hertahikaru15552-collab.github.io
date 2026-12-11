@@ -1,0 +1,72 @@
+{
+  "source": "artifacts/stage3_ur5e/runs/tilted_wipe--delay_60--roboguard/wrench.csv",
+  "load_kind": "wrench",
+  "coordinate_frame": "right-handed MuJoCo world XYZ; table force acting on UR5e probe",
+  "reference_point": "moving attachment_site (probe sphere center); moments about this point",
+  "channel_units": {
+    "t": "s",
+    "Fx": "N",
+    "Fy": "N",
+    "Fz": "N",
+    "Mx": "N·m",
+    "My": "N·m",
+    "Mz": "N·m"
+  },
+  "requested_window_s": [
+    1.213,
+    1.313
+  ],
+  "sampled_window_s": [
+    1.213,
+    1.313
+  ],
+  "samples": 101,
+  "sampling_rate_Hz": 1000.0000000000013,
+  "effective_sampling_rate_Hz": 1000.0000000000013,
+  "uniform_sampling": true,
+  "peak_by_absolute_value": {
+    "Fx": {
+      "time_s": 1.224,
+      "value": 0.4968056104525789,
+      "absolute_value": 0.4968056104525789
+    },
+    "Fy": {
+      "time_s": 1.213,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "Fz": {
+      "time_s": 1.224,
+      "value": 9.479615760275914,
+      "absolute_value": 9.479615760275914
+    },
+    "Mx": {
+      "time_s": 1.221,
+      "value": -2.408213488765989e-16,
+      "absolute_value": 2.408213488765989e-16
+    },
+    "My": {
+      "time_s": 1.22,
+      "value": 8.864436962241484e-16,
+      "absolute_value": 8.864436962241484e-16
+    },
+    "Mz": {
+      "time_s": 1.221,
+      "value": 1.2620912098569058e-17,
+      "absolute_value": 1.2620912098569058e-17
+    },
+    "force_norm_N": {
+      "time_s": 1.224,
+      "value": 9.492625073026357,
+      "absolute_value": 9.492625073026357
+    },
+    "moment_norm_Nm": {
+      "time_s": 1.22,
+      "value": 8.864436962241484e-16,
+      "absolute_value": 8.864436962241484e-16
+    }
+  },
+  "time_basis": "original timestamps, no resampling",
+  "loads_csv_sha256": "19a37aa10e5822c135e41f21238e8be78bb9d1db7be408505d18f824d293097b",
+  "trial": "tilted_wipe--delay_60--roboguard"
+}

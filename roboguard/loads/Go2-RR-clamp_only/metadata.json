@@ -1,0 +1,72 @@
+{
+  "source": "artifacts/stage4_go2/runs/trot--extreme--clamp_only/RR_wrench.csv",
+  "load_kind": "wrench",
+  "coordinate_frame": "right-handed MuJoCo world XYZ; floor acting on foot",
+  "reference_point": "moving center of RR spherical foot geom",
+  "channel_units": {
+    "t": "s",
+    "Fx": "N",
+    "Fy": "N",
+    "Fz": "N",
+    "Mx": "N·m",
+    "My": "N·m",
+    "Mz": "N·m"
+  },
+  "requested_window_s": [
+    1.839,
+    1.939
+  ],
+  "sampled_window_s": [
+    1.839,
+    1.939
+  ],
+  "samples": 101,
+  "sampling_rate_Hz": 999.9999999999991,
+  "effective_sampling_rate_Hz": 999.9999999999991,
+  "uniform_sampling": true,
+  "peak_by_absolute_value": {
+    "Fx": {
+      "time_s": 1.889,
+      "value": 303.6633496119886,
+      "absolute_value": 303.6633496119886
+    },
+    "Fy": {
+      "time_s": 1.8900000000000001,
+      "value": -186.46950797382272,
+      "absolute_value": 186.46950797382272
+    },
+    "Fz": {
+      "time_s": 1.889,
+      "value": 881.383776548991,
+      "absolute_value": 881.383776548991
+    },
+    "Mx": {
+      "time_s": 1.889,
+      "value": -3.7149657412976347,
+      "absolute_value": 3.7149657412976347
+    },
+    "My": {
+      "time_s": 1.889,
+      "value": -6.298146600402694,
+      "absolute_value": 6.298146600402694
+    },
+    "Mz": {
+      "time_s": 1.839,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "force_norm_N": {
+      "time_s": 1.889,
+      "value": 949.2793790101856,
+      "absolute_value": 949.2793790101856
+    },
+    "moment_norm_Nm": {
+      "time_s": 1.889,
+      "value": 7.312155705342925,
+      "absolute_value": 7.312155705342925
+    }
+  },
+  "time_basis": "original timestamps, no resampling",
+  "loads_csv_sha256": "09e56c21d032cdb612cd4c9e288d8ffebb76ec529ebdf1447adfdae830e401ec",
+  "trial": "trot--extreme--clamp_only"
+}

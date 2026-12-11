@@ -1,0 +1,73 @@
+{
+  "source": "runs/landing_d00_blackout_200ms_raw/trace.npz",
+  "load_kind": "wrench",
+  "coordinate_frame": "world axes, +Z up, ground on foot",
+  "reference_point": "right_ankle_roll_link body origin (moving)",
+  "channel_units": {
+    "t": "s",
+    "Fx": "N",
+    "Fy": "N",
+    "Fz": "N",
+    "Mx": "N·m",
+    "My": "N·m",
+    "Mz": "N·m"
+  },
+  "requested_window_s": [
+    14.38,
+    15.219000000000001
+  ],
+  "sampled_window_s": [
+    14.38,
+    15.219000000000001
+  ],
+  "samples": 840,
+  "sampling_rate_Hz": 999.9999999999995,
+  "effective_sampling_rate_Hz": 999.9999999999995,
+  "uniform_sampling": true,
+  "peak_by_absolute_value": {
+    "Fx": {
+      "time_s": 14.814,
+      "value": 309.9891685591007,
+      "absolute_value": 309.9891685591007
+    },
+    "Fy": {
+      "time_s": 15.188,
+      "value": -720.5157329388336,
+      "absolute_value": 720.5157329388336
+    },
+    "Fz": {
+      "time_s": 14.58,
+      "value": 1576.5271002971149,
+      "absolute_value": 1576.5271002971149
+    },
+    "Mx": {
+      "time_s": 15.188,
+      "value": -144.85487893145105,
+      "absolute_value": 144.85487893145105
+    },
+    "My": {
+      "time_s": 15.188,
+      "value": -151.04079725498497,
+      "absolute_value": 151.04079725498497
+    },
+    "Mz": {
+      "time_s": 15.188,
+      "value": -52.59623968080285,
+      "absolute_value": 52.59623968080285
+    },
+    "force_norm_N": {
+      "time_s": 15.188,
+      "value": 1700.912375317446,
+      "absolute_value": 1700.912375317446
+    },
+    "moment_norm_Nm": {
+      "time_s": 15.188,
+      "value": 215.78374084769982,
+      "absolute_value": 215.78374084769982
+    }
+  },
+  "time_basis": "original timestamps, no resampling",
+  "loads_csv_sha256": "e08bebfad9d7019e81fe7eb44c049dc34c185705acc52082f728fafab8ef4d81",
+  "source_channel": "foot_wrench",
+  "trial": "landing_d00_blackout_200ms_raw"
+}

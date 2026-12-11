@@ -1,0 +1,73 @@
+{
+  "source": "artifacts/stage7_1_g1/runs/landing_d00_blackout_200ms_roboguard_v1/trace.npz",
+  "load_kind": "wrench",
+  "coordinate_frame": "world axes, +Z up, ground on foot",
+  "reference_point": "left_ankle_roll_link body origin (moving)",
+  "channel_units": {
+    "t": "s",
+    "Fx": "N",
+    "Fy": "N",
+    "Fz": "N",
+    "Mx": "N·m",
+    "My": "N·m",
+    "Mz": "N·m"
+  },
+  "requested_window_s": [
+    14.38,
+    15.079
+  ],
+  "sampled_window_s": [
+    14.38,
+    15.079
+  ],
+  "samples": 700,
+  "sampling_rate_Hz": 1000.0000000000002,
+  "effective_sampling_rate_Hz": 1000.0000000000002,
+  "uniform_sampling": true,
+  "peak_by_absolute_value": {
+    "Fx": {
+      "time_s": 14.38,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "Fy": {
+      "time_s": 14.38,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "Fz": {
+      "time_s": 14.38,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "Mx": {
+      "time_s": 14.38,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "My": {
+      "time_s": 14.38,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "Mz": {
+      "time_s": 14.38,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "force_norm_N": {
+      "time_s": 14.38,
+      "value": 0.0,
+      "absolute_value": 0.0
+    },
+    "moment_norm_Nm": {
+      "time_s": 14.38,
+      "value": 0.0,
+      "absolute_value": 0.0
+    }
+  },
+  "time_basis": "original timestamps, no resampling",
+  "loads_csv_sha256": "cf6cc1ac9320adf4c6136d61d0156455204f2e52595880587e6182908c22b8ab",
+  "trial": "landing_d00_blackout_200ms_roboguard_v1",
+  "source_channel": "foot_wrench"
+}

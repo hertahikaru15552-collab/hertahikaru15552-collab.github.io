@@ -1,16 +1,17 @@
 "use strict";
 window.RG = (() => {
   const data=window.RG_DATA;
-  const modes=["raw","clamp_only","roboguard"];
-  const names={raw:"Raw",clamp_only:"ClampOnly",roboguard:"RoboGuard"};
-  const palette={raw:"#637890",clamp_only:"#ae752c",roboguard:"#2469cc"};
-  const darkPalette={raw:"#d1dcee",clamp_only:"#ffc179",roboguard:"#6dbaff"};
+  const modes=["raw","clamp_only","roboguard","roboguard_v2"];
+  const names={raw:"Raw",clamp_only:"ClampOnly",roboguard:"RoboGuard V1",roboguard_v2:"RoboGuard V2"};
+  const palette={raw:"#637890",clamp_only:"#ae752c",roboguard:"#2469cc",roboguard_v2:"#087f72"};
+  const darkPalette={raw:"#d1dcee",clamp_only:"#ffc179",roboguard:"#6dbaff",roboguard_v2:"#6ae6c4"};
   const states=["INIT","IDLE","ACTIVE","DEGRADED","SAFE_DAMPING","ESTOP"];
   const bandColors=["#edf0f2","#e0e5eb","#e9f4ff","#ffedc3","#dddff7","#f6d9d7"];
-  const tasks={tilted_wipe:"斜面擦拭",near_singular:"近腕奇异",trot:"对角小跑"};
+  const tasks={tilted_wipe:"斜面擦拭",near_singular:"近腕奇异",trot:"对角小跑",support:"双脚支撑",turn:"转身",landing:"单脚落地"};
   const cases={combined:"组合故障",replay:"旧包重放",delay_60:"60 ms 延迟",burst_replay:"断连与重放",delay_20:"20 ms 延迟",push_60_250ms:"60 N 侧推 · 250 ms"};
   const paths={
     overview:'<rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/>',
+    live:'<path d="m14 2-10 12h7l-1 8 10-13h-7z"/>',
     matrix:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
     wave:'<path d="M2 13h5l3-9 4 16 3-10 2 3h3"/>',
     fatigue:'<path d="M3 20h18M5 17v-4h3v4m2 0V6h3v11m2 0V9h3v8"/>',

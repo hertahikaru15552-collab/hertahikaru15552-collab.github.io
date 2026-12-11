@@ -1,0 +1,232 @@
+{
+  "source": "runs/landing_d00_blackout_200ms_raw/trace.npz",
+  "load_kind": "joint_applied",
+  "coordinate_frame": "signed motor-order hinge axes",
+  "reference_point": "respective MJCF joint axes",
+  "channel_units": {
+    "t": "s",
+    "tau_applied_0_Nm": "N·m",
+    "tau_applied_1_Nm": "N·m",
+    "tau_applied_2_Nm": "N·m",
+    "tau_applied_3_Nm": "N·m",
+    "tau_applied_4_Nm": "N·m",
+    "tau_applied_5_Nm": "N·m",
+    "tau_applied_6_Nm": "N·m",
+    "tau_applied_7_Nm": "N·m",
+    "tau_applied_8_Nm": "N·m",
+    "tau_applied_9_Nm": "N·m",
+    "tau_applied_10_Nm": "N·m",
+    "tau_applied_11_Nm": "N·m",
+    "tau_applied_12_Nm": "N·m",
+    "tau_applied_13_Nm": "N·m",
+    "tau_applied_14_Nm": "N·m",
+    "tau_applied_15_Nm": "N·m",
+    "tau_applied_16_Nm": "N·m",
+    "tau_applied_17_Nm": "N·m",
+    "tau_applied_18_Nm": "N·m",
+    "tau_applied_19_Nm": "N·m",
+    "tau_applied_20_Nm": "N·m",
+    "tau_applied_21_Nm": "N·m",
+    "tau_applied_22_Nm": "N·m",
+    "tau_applied_23_Nm": "N·m",
+    "tau_applied_24_Nm": "N·m",
+    "tau_applied_25_Nm": "N·m",
+    "tau_applied_26_Nm": "N·m",
+    "tau_applied_27_Nm": "N·m",
+    "tau_applied_28_Nm": "N·m"
+  },
+  "requested_window_s": [
+    14.38,
+    15.219000000000001
+  ],
+  "sampled_window_s": [
+    14.38,
+    15.219000000000001
+  ],
+  "samples": 840,
+  "sampling_rate_Hz": 999.9999999999995,
+  "effective_sampling_rate_Hz": 999.9999999999995,
+  "uniform_sampling": true,
+  "peak_by_absolute_value": {
+    "tau_applied_0_Nm": {
+      "time_s": 14.86,
+      "value": 88.0,
+      "absolute_value": 88.0
+    },
+    "tau_applied_1_Nm": {
+      "time_s": 14.86,
+      "value": -88.0,
+      "absolute_value": 88.0
+    },
+    "tau_applied_2_Nm": {
+      "time_s": 15.16,
+      "value": -85.33824078323276,
+      "absolute_value": 85.33824078323276
+    },
+    "tau_applied_3_Nm": {
+      "time_s": 15.16,
+      "value": 122.38960558342026,
+      "absolute_value": 122.38960558342026
+    },
+    "tau_applied_4_Nm": {
+      "time_s": 14.88,
+      "value": 42.67860076075206,
+      "absolute_value": 42.67860076075206
+    },
+    "tau_applied_5_Nm": {
+      "time_s": 14.88,
+      "value": 20.290150249499035,
+      "absolute_value": 20.290150249499035
+    },
+    "tau_applied_6_Nm": {
+      "time_s": 14.58,
+      "value": 88.0,
+      "absolute_value": 88.0
+    },
+    "tau_applied_7_Nm": {
+      "time_s": 14.58,
+      "value": -88.0,
+      "absolute_value": 88.0
+    },
+    "tau_applied_8_Nm": {
+      "time_s": 14.88,
+      "value": -88.0,
+      "absolute_value": 88.0
+    },
+    "tau_applied_9_Nm": {
+      "time_s": 14.780000000000001,
+      "value": -139.0,
+      "absolute_value": 139.0
+    },
+    "tau_applied_10_Nm": {
+      "time_s": 14.82,
+      "value": 50.0,
+      "absolute_value": 50.0
+    },
+    "tau_applied_11_Nm": {
+      "time_s": 14.8,
+      "value": -36.73268544077319,
+      "absolute_value": 36.73268544077319
+    },
+    "tau_applied_12_Nm": {
+      "time_s": 15.16,
+      "value": -88.0,
+      "absolute_value": 88.0
+    },
+    "tau_applied_13_Nm": {
+      "time_s": 14.700000000000001,
+      "value": -50.0,
+      "absolute_value": 50.0
+    },
+    "tau_applied_14_Nm": {
+      "time_s": 15.179,
+      "value": 50.0,
+      "absolute_value": 50.0
+    },
+    "tau_applied_15_Nm": {
+      "time_s": 15.218,
+      "value": 19.93426176227743,
+      "absolute_value": 19.93426176227743
+    },
+    "tau_applied_16_Nm": {
+      "time_s": 15.14,
+      "value": -25.0,
+      "absolute_value": 25.0
+    },
+    "tau_applied_17_Nm": {
+      "time_s": 15.16,
+      "value": -25.0,
+      "absolute_value": 25.0
+    },
+    "tau_applied_18_Nm": {
+      "time_s": 14.84,
+      "value": 19.370314828247288,
+      "absolute_value": 19.370314828247288
+    },
+    "tau_applied_19_Nm": {
+      "time_s": 15.16,
+      "value": -8.737020985899555,
+      "absolute_value": 8.737020985899555
+    },
+    "tau_applied_20_Nm": {
+      "time_s": 14.58,
+      "value": 5.0,
+      "absolute_value": 5.0
+    },
+    "tau_applied_21_Nm": {
+      "time_s": 15.18,
+      "value": 4.1917020903459985,
+      "absolute_value": 4.1917020903459985
+    },
+    "tau_applied_22_Nm": {
+      "time_s": 15.199,
+      "value": 14.851026064260315,
+      "absolute_value": 14.851026064260315
+    },
+    "tau_applied_23_Nm": {
+      "time_s": 15.201,
+      "value": 17.90271710649484,
+      "absolute_value": 17.90271710649484
+    },
+    "tau_applied_24_Nm": {
+      "time_s": 15.18,
+      "value": 25.0,
+      "absolute_value": 25.0
+    },
+    "tau_applied_25_Nm": {
+      "time_s": 14.58,
+      "value": 17.555963284807095,
+      "absolute_value": 17.555963284807095
+    },
+    "tau_applied_26_Nm": {
+      "time_s": 14.58,
+      "value": -8.484933413943793,
+      "absolute_value": 8.484933413943793
+    },
+    "tau_applied_27_Nm": {
+      "time_s": 15.139000000000001,
+      "value": 5.0,
+      "absolute_value": 5.0
+    },
+    "tau_applied_28_Nm": {
+      "time_s": 14.6,
+      "value": 2.6249975053333596,
+      "absolute_value": 2.6249975053333596
+    }
+  },
+  "time_basis": "original timestamps, no resampling",
+  "loads_csv_sha256": "8ab7c753fb3d672191eb4751257f302ce11c75361608063d2bac6d62c8a14980",
+  "source_channel": "tau_applied",
+  "trial": "landing_d00_blackout_200ms_raw",
+  "motor_order": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ]
+}
