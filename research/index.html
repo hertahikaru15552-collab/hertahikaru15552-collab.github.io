@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器人闭环实验 · Hauntuuu</title>
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/main.js" defer></script>
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../projects/index.html">项目</a></li>
+        <li><a href="../tags/index.html">标签</a></li>
+        <li><a href="../friends/index.html">朋友</a></li>
+        <li><a href="../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main studies" id="results">
+ <p class="study-tag">运动控制研究笔记　/　仿真与软件在环</p>
+ <h1>机器人闭环实验</h1>
+ <p>在同一批条件下更换控制方法，记录机器人何时跌倒、何时丢失跟踪，以及误差与速度怎样一起变化。点击图表可查看矢量原图。</p>
+ <nav class="study-nav" aria-label="跳至实验"><a href="#go2">Go2 × RoboGuard</a><a href="#guard">RoboGuard</a><a href="#g1">G1</a><a href="#ur5e">UR5e</a></nav>
+<article id="go2" class="study">
+ <p class="study-tag">Go2 × RoboGuard</p>
+ <h2>持续延迟时，支撑力矩去了哪里？</h2>
+ <p class="finding">持续 15–30 ms，默认超时 V2 跌倒 12/12，协同方案 0/12。</p>
+ <p>按四档延迟、三个注入时刻配对。在 20 ms 的代表回合，基础护栏于 2.014 s 切到阻尼，平均支撑腿力矩范数从请求的 49.13 降至输出的 9.22 N·m，2.396 s 跌倒。协同方案保留支撑腿的全身控制目标，摆腿渐进减速，跑满 8 s。</p>
+ <figure><a href="delay_traces.svg"><img src="delay_traces.svg" width="720" height="460" alt="20 ms 延迟下的高度、倾角和指令变化率。V1 与 V2 曲线重合，竖线为切入阻尼的时刻。"></a><figcaption>20 ms 延迟下的高度、倾角和指令变化率。V1 与 V2 曲线重合，竖线为切入阻尼的时刻。</figcaption></figure>
+ <details><summary>若只改看门狗时限呢？</summary><p>只放宽时限的对照和关闭护栏的对照也都完成了该回合。当前证据支持重新匹配超时策略，无法把改善单独归给二阶屏障。140 ms 断连时，加入渐变后的平均倾角反而更大。</p><figure><a href="survival.svg"><img src="survival.svg" width="720" height="460" alt="D 表示持续延迟，P 表示短时断连。每格为跑满 8 秒的工况数。"></a><figcaption>D 表示持续延迟，P 表示短时断连。每格为跑满 8 秒的工况数。</figcaption></figure></details>
+ <a class="back" href="#results">返回四组实验 ↑</a>
+ </article>
+<article id="guard" class="study">
+ <p class="study-tag">RoboGuard</p>
+ <h2>标定后少摔了，跟踪也更好吗？</h2>
+ <p class="finding">32 个新工况中，默认 V2 跌倒 32 次，锁参 V2 跌倒 3 次。</p>
+ <p>固定健康小跑标定值，交叉改变行进速度、摩擦系数、通信延迟和二维推力。V1 与锁参 V2 进入正常完成的工况均为 12 组。两者跌倒数从 8 降至 3，跟踪丢失却从 1 增至 7。无护栏时在同一矩阵中跌倒 2 次。</p>
+ <figure><a href="heldout.svg"><img src="heldout.svg" width="720" height="460" alt="同一批 32 个留出条件。绿色为正常，蓝色为安全降级，黄色为跟踪丢失，红色为跌倒。"></a><figcaption>同一批 32 个留出条件。绿色为正常，蓝色为安全降级，黄色为跟踪丢失，红色为跌倒。</figcaption></figure>
+ <details><summary>哪些参数可以迁移？</summary><p>另用四种探针工况做敏感性分析。标定裕度不变时，25 个增益组合有 23 个同时达到存活、硬限位零越界和速度误差阈值。只能说明测过的离散点，不能保证点之间也满足。</p><figure><a href="grid_worst_rmse.svg"><img src="grid_worst_rmse.svg" width="720" height="460" alt="三个包络倍率下的最差水平速度 RMSE。纵横轴分别为两级屏障增益倍率。"></a><figcaption>三个包络倍率下的最差水平速度 RMSE。纵横轴分别为两级屏障增益倍率。</figcaption></figure></details>
+ <a class="back" href="#results">返回四组实验 ↑</a>
+ </article>
+<article id="g1" class="study">
+ <p class="study-tag">G1</p>
+ <h2>随机拥塞时，前移参考还能救回落地吗？</h2>
+ <p class="finding">重拥塞落地窗，三种策略均仅完成 2/10。</p>
+ <p>两状态马尔可夫信道模拟正常与拥塞切换。三档信道、两个动作阶段、十个配对种子、三种策略共 180 次仿真。双脚支撑段全部完成。落地段轻、中、重档完成率分别为 90%、80%、20%，三种策略的完成数相同。</p>
+ <figure><a href="completion.svg"><img src="completion.svg" width="720" height="460" alt="每个点为 10 个种子的完成率，误差棒为 Wilson 95% 区间。完成要求无中止警报并跑完全程。"></a><figcaption>每个点为 10 个种子的完成率，误差棒为 Wilson 95% 区间。完成要求无中止警报并跑完全程。</figcaption></figure>
+ <details><summary>为什么指令龄估计得更细，任务也可能变差？</summary><p>相对无补偿，EWMA 在重拥塞落地时平均存活变化 -1.93 s，配对 Bootstrap 95% 区间 [-3.83, -0.19] s。拥塞解除后估计可能滞后，且参考前移无法恢复过期的反馈。这里只做探索性比较。</p><figure><a href="delay_trace.svg"><img src="delay_trace.svg" width="720" height="460" alt="同一条重拥塞路径上的请求延迟、实际执行指令龄和 EWMA 参考前移量。"></a><figcaption>同一条重拥塞路径上的请求延迟、实际执行指令龄和 EWMA 参考前移量。</figcaption></figure></details>
+ <a class="back" href="#results">返回四组实验 ↑</a>
+ </article>
+<article id="ur5e" class="study">
+ <p class="study-tag">UR5e</p>
+ <h2>速度上限改变时，哪种阻尼更合适？</h2>
+ <p class="finding">腕部峰值限于 0.30 rad/s 时，自适应方案最低位置误差 3.086 mm。</p>
+ <p>三种姿态扫描 339 个配置，再加密 182 次固定阻尼。相同速度约束下，固定阻尼最低位置误差 3.121 mm。放宽到 0.40 rad/s 后，固定阻尼 2.959 mm，自适应 2.964 mm，排序反转，差距很小。</p>
+ <figure><a href="pareto_2d.svg"><img src="pareto_2d.svg" width="720" height="460" alt="腕部近奇异的速度和位置误差。空心圈标出同时考虑最大姿态误差后的三目标非支配点。"></a><figcaption>腕部近奇异的速度和位置误差。空心圈标出同时考虑最大姿态误差后的三目标非支配点。</figcaption></figure>
+ <details><summary>为什么不能只看某个方向的逆增益？</summary><p>每个奇异方向的阻尼逆增益为 σ/(σ²+λ²)。自适应保留强方向，但实际峰值还取决于轨迹在各模态上的投影。参数网格加密会改变最优解，结论限于已测姿态与离散参数。</p><figure><a href="spectra.svg"><img src="spectra.svg" width="720" height="460" alt="三个起始姿态的奇异值谱，角速度行按 0.30 m 缩放。"></a><figcaption>三个起始姿态的奇异值谱，角速度行按 0.30 m 缩放。</figcaption></figure></details>
+ <a class="back" href="#results">返回四组实验 ↑</a>
+ </article></main>
+
+  <footer class="footer">
+    <div>
+      <span>慢慢写，不着急。</span>
+      <nav aria-label="页脚链接">
+        <a href="../privacy-policy/index.html">Privacy</a>
+        <a href="../copyright-statement/index.html">Copyright</a>
+        <a href="../now/index.html">Now</a>
+        <a href="../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
