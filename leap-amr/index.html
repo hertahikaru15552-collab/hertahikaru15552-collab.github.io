@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>LEAP-AMR · 全向移动机器人实时控制与高精度对接</title>
+<meta name="description" content="LEAP 单次实车墙角闭环、ROS 2 / Nav2 仿真配对到站与 Real2Sim 偏航耦合消融。">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/projects/control-showcase.css">
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cards a{display:block;color:var(--ink);text-decoration:none}
+.cards img{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;margin-bottom:9px}
+.cards a:hover img{border-color:var(--green)}
+@media(max-width:900px){.cards{grid-template-columns:1fr;gap:22px}}
+</style>
+<main>
+<header class="top"><a class="back" href="../" aria-label="返回首页"><span aria-hidden="true">←</span> 返回首页</a>
+<a class="code" href="https://github.com/hertahikaru15552-collab/leap-amr-docking-control"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>GitHub 源码仓库 <span aria-hidden="true">↗</span></a></header>
+<div class="eyebrow">LEAP-AMR　/　ROS 2 · C++ · ESP32-S3</div>
+<h1><span style="display:inline-block">全向移动机器人</span><span style="display:inline-block">实时控制与高精度对接</span></h1>
+<p>Nav2 在仿真中引导底盘预停。接近工位后，C++ 控制器根据激光雷达拟合的两个参照面，修正位置和朝向。</p>
+<section class="hero">
+<video controls playsinline muted preload="metadata" poster="poster.jpg" src="LEAP-AMR-30s-项目演示.mp4" aria-label="LEAP 项目演示，30 秒无声字幕版"></video>
+<nav aria-label="跳转到视频章节">
+<button data-at="0"><small>00:00</small>ROS 2 / Nav2 仿真验证<strong>69.48 → 5.61 mm</strong><span>30 次配对到站的位置误差中位数，精调后 30/30 达标</span></button>
+<button data-at="15"><small>00:15</small>LEAP 实车实测<strong>88.66 → 5.38 mm</strong><span>单次墙角闭环用时 5.26 s，停车后复测 5.14 mm</span></button>
+<button data-at="26"><small>00:26</small>Real2Sim 数值仿真<strong>2.61° → 1.32°</strong><span>强横移组的附加偏航峰值中位数，改进控制器未上车</span></button>
+</nav></section>
+<h2>控制链路与实验数据</h2>
+<section class="cards">
+<a href="card_architecture.png"><img src="card_architecture.png" alt="上位机、串口调度与下位机四轮闭环">01　整车控制架构</a>
+<a href="card_sim_and_real.png"><img src="card_sim_and_real.png" alt="仿真到站、实车阶跃与墙角对齐结果">02　仿真与实测对照</a>
+<a href="card_real2sim.png"><img src="card_real2sim.png" alt="低速偏航辨识与参数失配边界">03　抗耦合控制消融</a>
+</section>
+<aside>实车数值来自同一车载雷达相对墙面的残差，尚未验证重复精度。改进控制器只在仿真中运行。强横移组含停稳复核的通过数从 27/30 增至 28/30，耦合反号时从 26/30 降至 20/30。用实车 A01 指令开环回放，模型末端残差为 26.03 mm，复合运动的预测仍有偏差。</aside>
+<footer><span>LEAP-AMR　/　运动控制实验 09–11 · 18–19</span><a href="real2sim_calibration.png">参数标定图</a><a href="ablation_compare.png">配对消融图</a><a href="LEAP-AMR-30s-项目演示.mp4" download>下载演示视频</a></footer>
+</main>
+<script>
+const player=document.querySelector('video')
+for(const button of document.querySelectorAll('button[data-at]'))button.addEventListener('click',()=>{
+  player.currentTime=Number(button.dataset.at)
+  player.play().catch(()=>player.focus())
+  if(player.getBoundingClientRect().top<0)player.scrollIntoView({block:'center'})
+})
+</script>
+</html>

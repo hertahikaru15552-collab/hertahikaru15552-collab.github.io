@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HIM Open Build Challenge 参赛作品。宇树 G1 在 MuJoCo 中以解析全身控制完成定向射门、跨步与滚球拦截。">
+<title>G1 Targeted Kick · V2 | HIM Open Build Challenge</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/projects/control-showcase.css">
+<style>
+.intro{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.intro h1{font-family:"Segoe UI",sans-serif;font-weight:700}
+h1 span{color:var(--green);font-weight:500;white-space:nowrap}
+.event{background:var(--green);border-color:var(--green);color:#092128;flex-shrink:0}
+.event:hover{color:#032127;background:#98f8df}
+.event svg{flex-shrink:0}
+.hero nav{min-width:0}
+h2{margin-bottom:14px}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.method article{border-top:1px solid var(--line);padding:18px 0 4px}
+.method p{font-size:15px}
+h3{font-size:18px;margin:0 0 7px}
+h3 b{color:var(--green);font:600 15px Consolas,monospace;margin-right:14px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:1050px){.intro{display:block}.event{margin-top:15px}}
+@media(max-width:900px){.method{grid-template-columns:1fr;gap:12px}.method article{padding:12px 0 0}.event{font-size:13px;padding:9px 11px}h1{font-size:clamp(24px,7.1vw,36px)}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><a class="back" href="../" aria-label="返回首页"><span aria-hidden="true">←</span> 返回首页</a>
+<a class="code" href="https://github.com/hertahikaru15552-collab/g1-targeted-kick-him"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>GitHub 源码仓库 <span aria-hidden="true">↗</span></a></header>
+<div class="eyebrow">HIM OPEN BUILD CHALLENGE　/　参赛作品</div>
+<div class="intro">
+  <div><h1>G1 Targeted Kick <span>· V2</span></h1>
+  <p>宇树 G1 纯解析全身控制 · MuJoCo 纯仿真验证</p></div>
+  <a class="event" href="https://arena.himrobotics.com/uploads/source_782c99415d994f3fcc8a">HIM Open Build Challenge 官方作品页 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+</div>
+<section class="hero" aria-label="68 秒演示与量化结果">
+  <video controls playsinline muted preload="metadata" poster="../assets/projects/g1-kick/cover.png" src="demo.mp4" aria-label="G1 定向射门 V2，68 秒 MuJoCo 仿真演示"></video>
+  <nav aria-label="跳转到演示章节，右侧数据来自 V2 本地验收">
+    <button data-at="0"><small>00:00</small>定向射门 · 回归组<strong>90/90　2.32 cm</strong><span>30 个球位，各射向 3 个目标。全部稳定命中，统计球心过线时的横向 MAE。</span></button>
+    <button data-at="26"><small>00:26</small>跨步射门 · 扩展区<strong>108/108　稳定命中</strong><span>V1 到 V2，跌倒从 26 次降至 0 次。108 次请求中，72 次使用了跨步。</span></button>
+    <button data-at="36"><small>00:36</small>Kalman 跟踪与预判<strong>9.35 → 2.90 cm</strong><span>独立噪声组共 24 对请求。每轴 12 mm 噪声、4–10 ms 延迟下的过线横向 MAE。</span></button>
+  </nav>
+</section>
+<h2>从观察球位到站稳</h2>
+<section class="method" aria-label="控制方法">
+  <article><h3><b>01</b>预测触球点</h3><p>用二维 Kalman 滤波器从球心观测估计速度，预测摆腿触球时的球位。静止球进入低速区后，停止外推。</p></article>
+  <article><h3><b>02</b>选脚与跨步</h3><p>根据目标和可达范围选脚。球离身体较远时，先转移重心，最多跨两步，再调整摆腿方向。</p></article>
+  <article><h3><b>03</b>恢复双脚支撑</h3><p>控制器从显式观测重建浮动基动力学，驱动 29 个执行器。物理步长为 2 ms，触球后继续检查平衡。</p></article>
+</section>
+<aside>稳定命中要求球心过线时距目标不超过 25 cm、全程未跌倒，且最后 0.2 s 恢复双脚稳定支撑。MAE 只统计有过线记录的回合。噪声实验比较修正后的 Phase A 与 V2，不能把全部改善归因于滤波器。独立慢速滚球组仍有 2 次跌倒，稳定命中 34/36。以上为本地仿真结果，未做真机验证，不代表赛事官方评分。</aside>
+<footer><span>G1 Targeted Kick · V2　/　MuJoCo 3.3.7</span><a href="https://github.com/hertahikaru15552-collab/g1-targeted-kick-him/tree/main/results">逐回合数据 ↗</a><a href="demo.mp4" download>下载演示视频</a></footer>
+</main>
+<script>
+const player=document.querySelector('video')
+for(const button of document.querySelectorAll('button[data-at]'))button.addEventListener('click',()=>{
+  player.currentTime=Number(button.dataset.at)
+  player.play().catch(()=>player.focus())
+  if(player.getBoundingClientRect().top<0)player.scrollIntoView({block:'center'})
+})
+</script>
+</body>
+</html>

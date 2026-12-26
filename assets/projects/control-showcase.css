@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f8f8;--muted:#b1c9d6;--line:#294650;--green:#62e4c5;--sky:#94cafd}
+html{background-color:#071720;color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+body{margin:0}
+main{width:min(1300px,91%);margin:auto}
+a{color:var(--sky);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.top a,.event{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;text-decoration:none}
+.top .back{color:var(--muted);min-height:42px}
+.top a span{font:18px/1 "Segoe UI",sans-serif}
+.top .code,.event{padding:9px 15px;border:1px solid #42626d;border-radius:8px;color:var(--ink)}
+.top a:hover,.event:hover{color:var(--green);border-color:var(--green)}
+.eyebrow{display:flex;align-items:center;gap:10px;font:600 14px/1.5 Consolas,"Microsoft YaHei",monospace;color:var(--green);letter-spacing:.05em;margin:30px 0 8px}
+.eyebrow:before{content:"";width:23px;height:2px;background:var(--green);flex-shrink:0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.3vw,48px);line-height:1.24;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.45;margin:34px 0 18px}
+p{color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(300px,1fr);gap:3%;align-items:center;margin:28px 0}
+video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:#051118}
+button{display:block;text-align:left;cursor:pointer;font:inherit;color:var(--muted);background:none;width:100%;padding:clamp(10px,1.18vw,20px) 3px;border:0;border-bottom:1px solid var(--line)}
+button small{font:700 14px Consolas,monospace;color:var(--green);margin-right:14px}
+button strong{display:block;color:var(--ink);font-size:clamp(21px,2.1vw,31px);line-height:1.32;margin:6px 0;font-variant-numeric:tabular-nums}
+button:is(:hover,:focus-visible) strong{color:var(--green)}
+button span{font-size:14px}
+button:last-child{border:0}
+aside{border-left:3px solid var(--green);padding:3px 18px;margin:32px 0;color:var(--muted)}
+footer{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;margin:30px 0 12px;flex-wrap:wrap}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;gap:10px;margin:22px 0}
+ .top{padding:12px 0}
+ .top .code{padding:8px 11px}
+ .eyebrow{margin-top:22px;font-size:12px;letter-spacing:.02em}
+ h1{font-size:clamp(24px,6.7vw,36px);line-height:1.32;text-wrap:balance}
+ h2{margin:25px 0 14px;font-size:21px}
+ p,aside{font-size:15px}
+ button{padding:13px 1px;font-size:15px}
+ button strong{font-size:24px;margin:4px 0}
+ aside{margin:22px 0;padding:1px 14px}
+}
