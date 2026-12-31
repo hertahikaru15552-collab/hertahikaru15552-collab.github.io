@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoboGuard OSS · Hauntuuu</title>
+  <meta name="description" content="力矩没有超限，机械臂为什么还会撞上限位？在 30 ms 延迟的双关节仿真中，提前制动使越界时长从 86 ms 降至 0 ms。">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../projects/">项目</a></li>
+        <li><a href="../tags/index.html">标签</a></li>
+        <li><a href="../friends/index.html">朋友</a></li>
+        <li><a href="../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main case-page">
+ <nav class="trail"><a href="../">首页</a>　/　<a href="../projects/">项目</a>　/　RoboGuard OSS</nav>
+ <span class="label">RoboGuard OSS　·　控制软件 · C++20 / WebAssembly</span>
+ <h1 class="case-title">在关节到达限位前减速</h1>
+ <p class="lead">机械臂收到的力矩指令晚了 30 ms。只把力矩限制在允许范围内，来得及刹车吗？在浏览器中对照相同初态的两条机械臂，拖动通信延迟，观察肩关节的最小余量。</p>
+ <section class="case-hero" aria-label="演示与结果">
+ <figure><video controls muted playsinline preload="metadata" poster="../assets/projects/roboguard-oss/lab.png" aria-label="RoboGuard OSS 仿真演示" src="walkthrough.mp4"></video>
+ <figcaption class="caption clip"><a href="walkthrough.mp4">打开视频 · 38 秒</a></figcaption></figure>
+ <div><div class="statline">86 ms → 0 ms</div><strong>双关节模型 · 越过肩关节上限的时长</strong><p>30 ms 延迟下，简单限幅方案的最小余量为 −0.1201 rad，加入护栏后为 +0.0373 rad。负值表示关节已经越界。</p>
+ <div class="controls"><a class="press" href="lab.html">打开互动实验台 →</a><a class="press subtle" href="https://github.com/hertahikaru15552-collab/roboguard-oss">GitHub ↗</a></div>
+ <a href="https://github.com/hertahikaru15552-collab/roboguard-oss/releases/tag/v1.0.0-rc.2">下载离线演示 ↗</a></div></section>
+ <section class="steps"><h2>如何看这次对照</h2><div class="panels"><article><span class="label">01　同一输入</span><h3>先看最小余量</h3><p>打开实验台，保持 30 ms 延迟，跳到最小余量。两臂共享 32 N·m 的软件上限，只有右臂用局部反馈提前制动。</p></article><article><span class="label">02　改变条件</span><h3>把延迟调到 0 ms</h3><p>比较切换前后的制动时刻和峰值载荷。回到 30 ms 后关闭二阶控制屏障函数，观察越界与急停锁存。</p></article><article><span class="label">03　扩大样本</span><h3>再看 88 组配对</h3><p>历史仿真覆盖 UR5e、Go2、G1，共 352 行记录。触发保护有时会降级，保持站立也可能丢掉任务跟踪。</p></article></div></section>
+ <div class="case-foot"><nav><a href="https://github.com/hertahikaru15552-collab/roboguard-oss/tree/main/cpp">C++20 内核 ↗</a><a href="https://github.com/hertahikaru15552-collab/roboguard-oss/blob/main/docs/evidence/archive.csv">复核 352 行记录 ↗</a><a href="../roboguard/">早期跨机型诊断台 ↗</a><a href="../research/#guard">故障对照研究 ↗</a></nav><p>交互实验台是双关节简化仿真。历史三机型记录来自另一组仿真，未验证实机安全性。开源版本包含 C++20、Python 接口和 WebAssembly 实验台。 代码实现、仿真分析与页面整理使用了 Codex 辅助。</p></div></main>
+ <footer class="footer">
+    <div>
+      <span>Hauntuuu · 运动控制实验</span>
+      <nav aria-label="页脚链接">
+        <a href="../privacy-policy/index.html">Privacy</a>
+        <a href="../copyright-statement/index.html">Copyright</a>
+        <a href="../now/index.html">Now</a>
+        <a href="../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

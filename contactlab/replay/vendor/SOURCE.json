@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-27T07:25:46.495+00:00",
+  "registry": "https://registry.npmjs.org/three/0.160.1",
+  "name": "three",
+  "version": "0.160.1",
+  "license": "MIT",
+  "tarball": "https://registry.npmjs.org/three/-/three-0.160.1.tgz",
+  "integrity": "sha512-Bgl2wPJypDOZ1stAxwfWAcJ0WQf7QzlptsxkjYiURPz+n5k4RBDLsq+6f9Y75TYxn6aHLcWz+JNmwTOXWrQTBQ==",
+  "files": {
+    "LICENSE": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+    "package.json": "101789c7a14e61ed318f9e52e1dcc1c424dbf59fa13e85830e4ed0f80b5fd949",
+    "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+  }
+}

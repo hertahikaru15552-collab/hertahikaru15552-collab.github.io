@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接触实验室 · UR5e</title>
+<link rel="stylesheet" href="screen.css">
+<link rel="icon" href="data:,">
+<style>#simulate{display:none!important}</style></head>
+<body>
+<header>
+ <div class="wordmark"><span class="brand"><svg role="img" aria-label="接触实验室" width="35" height="35" viewBox="0 0 36 36" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M4 29 Q17 18 32 29" stroke="#5be4ba"/><path d="M7 21V8l12-4 8 9-6 6" stroke="white"/><circle cx="19" cy="21" r="3.2" fill="#ffbd70"/><circle cx="19" cy="4" r="2.6" fill="white"/></svg></span><div><b>接触实验室</b><span>UR5e &nbsp; / &nbsp; 10 N 力位控制</span></div></div>
+ <div class="headRight"><a href="../" style="color:#fff;text-decoration:underline;text-underline-offset:4px">项目页</a><span id="serverMode" class="connected">本机数据</span><button id="help">读图说明</button><button id="sources">参数与出处</button><button id="simulate" hidden>＋ 新仿真</button><button id="shutdown" hidden>结束服务</button></div>
+</header>
+<main>
+ <aside class="left">
+  <div class="sectionTitle"><h2>回合库</h2><button class="txt" id="reset">清空筛选</button></div>
+  <label class="search"><span>查找编号或工况</span><input type="search" placeholder="编号、批次、标签" id="search"></label>
+  <div id="filters"></div>
+  <div class="match"><span id="matches">正在读入</span><select aria-label="排序" id="sort"><option value="order">原始顺序</option><option value="bad">E* 从大到小</option><option value="good">E* 从小到大</option><option value="loss">接触率最低</option></select></div>
+  <div id="records" role="list" aria-label="符合筛选的回合"></div>
+  <div class="pager"><button id="prev">上一页</button><small id="pages"></small><button id="next">下一页</button></div>
+  <div class="note" id="listNote"></div>
+ </aside>
+ <section class="workspace">
+  <div class="selection">
+    <div class="context"><div class="tags"><span id="kind" class="tag blue"></span><span id="casecode"></span><span id="result" class="tag"></span></div><h1 id="title">正在载入仿真轨迹</h1><div class="sub" id="facts">仿真记录 · 无硬件连接</div></div>
+    <div class="shortcut"><select id="examples" aria-label="典型案例"></select><button id="jumpExample">跳转</button></div>
+  </div>
+  <div class="metrics" id="metrics"></div>
+  <div class="compareBar"><label for="compare">同场对照</label><select id="compare"><option>载入中</option></select><span id="matchHelp" class="sub"></span></div>
+  <div id="warn" role="status" hidden></div>
+  <div id="playground">
+   <div class="board">
+    <section class="panel model">
+     <div class="panelHead"><h2>接触回放</h2><span class="sub" id="viewKind">三维正解 · 世界系</span><div class="right"><button id="near">近看球头</button><button id="home">全景</button><button id="snap">导出图像</button></div></div>
+     <div class="stage">
+      <div id="arm"></div>
+      <div class="stageInfo"><b id="timer">0.000 s</b><span id="regime"></span></div>
+      <div class="pathKey"><i class="cream"></i> 目标 &nbsp; <i class="darkblue"></i> 实际</div>
+      <div class="instructions">拖动旋转 · 滚轮缩放</div>
+     </div>
+     <div id="toggles">
+       <button data-v="truth" aria-pressed="true"><i class="blueV"></i>真法向</button>
+       <button data-v="estimate" aria-pressed="true"><i class="orangeV"></i>使用方向</button>
+       <button data-v="force" aria-pressed="true"><i class="greenV"></i>合力</button>
+       <button data-v="tan" aria-pressed="true"><i class="pinkV"></i>切向力</button>
+       <button data-v="path" aria-pressed="true">轨迹</button>
+     </div>
+     <div class="sub scale">方向箭头 80 mm &nbsp;·&nbsp; 力箭头 8 mm/N &nbsp;·&nbsp; 无载时隐藏合力</div>
+    </section>
+    <section id="opposing" class="panel model" hidden>
+     <div class="panelHead"><h2 id="secondTitle"></h2><span class="right sub" id="secondId"></span></div>
+     <div class="stage"><div id="armB"></div><div class="stageInfo"><b id="secondTime"></b><span id="secondPhase"></span></div><div class="coverHalt" id="endB" hidden></div></div>
+     <div id="secondMetrics"></div><div class="sub scale">同一时间、同一标尺 · 拖动任一视角同步旋转</div>
+    </section>
+    <section class="panel signals">
+      <div class="panelHead"><h2>同一时刻</h2><span class="right tag" id="loadFlag"></span></div>
+      <div class="twoPlots">
+       <div><div class="smallLabel">XY 球心轨迹 <span>mm</span></div><canvas id="map" aria-label="球心目标和实际XY轨迹"></canvas></div>
+       <div><div class="smallLabel">力与方向 <span>法向截面</span></div><canvas id="cut" aria-label="反力及切向分量在法向截面的投影"></canvas></div>
+      </div>
+      <div id="instant"></div>
+      <div id="statusLine"></div>
+      <div class="sub" id="statusHelp"></div>
+    </section>
+   </div>
+   <section class="panel playback">
+    <div class="controls">
+     <button id="play">播放</button><button id="stepL" title="上一物理步">−1 拍</button><button id="stepR" title="下一物理步">+1 拍</button>
+     <select id="speed" aria-label="播放速度"><option value=".05">0.05×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+     <div class="spacer"></div>
+     <button data-event="start">主窗起点</button><button data-event="loss">首次脱触</button><button data-event="peak">力峰值</button><button data-event="switch">状态切换</button><button data-event="saturation">首次饱和</button><button data-event="halt">保护停止</button>
+    </div>
+    <input aria-label="回放时间" id="scrub" type="range" min="0" max="1" value="0" step="1">
+    <div class="plotHeading"><b>法向力误差 / N</b><span id="errorHere"></span><span class="spacer"></span><span class="legendSmall" id="otherKey" hidden><i class="pinkV"></i> 对照</span><span class="legendSmall"><i class="greenV"></i> 误差 &nbsp;<i class="blush"></i> 低载 &nbsp;<i class="orangeV"></i> 力矩饱和 &nbsp;<i class="grayV"></i> 建触</span></div>
+    <div id="plot"><canvas id="series" aria-label="法向力误差和接触状态，点击定位"></canvas><div id="cursor"></div></div>
+    <div class="plotHeading"><span id="step"></span><span class="spacer"></span><button class="txt" id="csv">导出可见信号 CSV</button><button class="txt" id="json">导出参数 JSON</button></div>
+   </section>
+  </div>
+  <footer><span>本地 MuJoCo 仿真 · 仅供研究与学习</span><span>按物理步读取，无轨迹插值</span></footer>
+ </section>
+</main>
+<dialog id="dialog"><div class="panelHead"><h2 id="dialogTitle"></h2><div class="spacer"></div><button id="close">关闭</button></div><div id="dialogContent"></div></dialog>
+<template id="instructions">
+ <article><h3>怎么读这组实验</h3>
+ <p>先选工件、路径、摩擦参数和传感条件，再换算法。右侧指标只属于当前回合。相位、速度和扰动还应在“参数与出处”内核对。左侧列出真实运行过的组合，未跑过的组合不补值。</p>
+ <p>“同场对照”优先列本批同标签、同种子且可回放的备选。手动新建仿真还可跨本机新批次比较不同方法。打开前核实完整配置和扰动指纹，个别只改设置的诊断项可能不能匹配。主回合时间决定比较范围。对照侧结束即停止绘制，图中的紫色虚线属于对照。统计与导出按钮仍对应主回合。必要时把较长的回合选为主回合。</p>
+ <p>按 <b>首次脱触</b> 跳到真实法向力不大于 0.5 N 的第一拍。键盘左右键每次走一个物理步，空格暂停。黄色点标实际有载触点。无接触时方向画在几何最近的球面点。轨迹是完整已记录前缀，动态球头按当前时刻更新。</p>
+ <h3>箭头与曲线</h3><p>世界 Z 向上。蓝、橙为几何法向与控制所用方向，各长 80 mm。绿、紫为合力、切向分量，同一标尺 8 mm/N。截面竖轴为真法向，横轴沿实际切向力，切向力为零时用估计偏差方向补足基。估计方向可能有面外分量，角度数值用三维向量计算。XY 图表示相对球心初始位置，目标为虚线，深蓝为实际，橙点随回放移动。</p>
+ <p>下方以原始物理步的真实法向力减目标绘图。曲线密集时按像素保留最小和最大值。灰底表示首秒建触，粉色表示低载，橙色标命令剪裁。状态切换包括估计器和控制器。</p>
+ <h3>方法和传感</h3><p>B0 固定竖直，B1 原合力，B2 调优合力，A 速度去摩擦，G 局部几何与力融合，GF 与 G 同增益但只按合力更新，C 球头作用线。早期 B 对应几何分支。O1 直接使用真实法向，S2 直接读取历史接触合力，均为特权诊断。S0 可见角度和速度，S1 只见角度，主对照均有历史施加力矩。驱动失配试验请检查力矩来源。</p>
+ <h3>时延与安全事件</h3><p>F400 和 F700 是调优合力法的低、中增益对照。SF、SA、SG 根据已收到的包年龄分别调节合力、速度法和几何法，WF 增加不规则包保护。全量时变日志显示包年龄、实际横向增益和当前发出这包数据的延迟，精简日志不补造这些列。命令发生限幅时显示饱和，力矩占限按物理步实际施加量计算。两者在驱动有滞后时可不同。40 N 是判停止的阈值，单拍算出的冲击可能更大。</p>
+ <h3>计分和限制</h3><p>评价从 1 s 开始，整窗 RMSE 包含脱触。提前终止时不可称为完整 RMSE，另报 E*，缺失时段用 10 N 绝对误差计分。接触率分母也保留缺失时间。联合成功还检查完整性、覆盖、峰值、饱和和碰撞。6 N、14 N 及变载仅作独立边界对照。</p>
+ <p>原生锥与独立弹簧阻尼模型是两种仿真假设。渲染网格近似解析工件，评分用解析几何。此程序没有机器人控制或联网服务接口。模型版权归 ROS Industrial Consortium，三维显示使用 Three.js，两者许可随项目保留。</p></article>
+</template>
+<script src="vendor/three.min.js"></script><script src="offline/robot.js"></script><script src="offline/catalog.js"></script>
+<script src="view.js"></script><script src="ui.js"></script>
+</body></html>
+

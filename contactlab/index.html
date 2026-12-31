@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UR5e ContactLab · Hauntuuu</title>
+  <meta name="description" content="让球头沿未知曲面擦拭，压力更稳，路径也会更准吗？三轮共 33,792 个仿真回合，记录压力、路径和失载之间的取舍。">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../index.html">Hauntuuu · Blog</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" title="打开菜单"><span></span><span></span><span></span></button>
+      <ul id="menu" class="menu">
+        <li><a class="active" href="../projects/">项目</a></li>
+        <li><a href="../tags/index.html">标签</a></li>
+        <li><a href="../friends/index.html">朋友</a></li>
+        <li><a href="../about/index.html">关于</a></li>
+        <li><a class="icon-link" href="../search/index.html" aria-label="搜索" title="搜索">⌕</a></li>
+        <li><button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换主题">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main case-page">
+ <nav class="trail"><a href="../">首页</a>　/　<a href="../projects/">项目</a>　/　UR5e ContactLab</nav>
+ <span class="label">UR5e ContactLab　·　接触控制 · MuJoCo / Python</span>
+ <h1 class="case-title">未知曲面上的 10 N 接触控制</h1>
+ <p class="lead">当球头沿未知曲面擦拭时，测到的合力混入了摩擦。要让压力接近 10 N，还要沿预定路径走完，两个目标能否同时实现？</p>
+ <section class="case-hero" aria-label="演示与结果">
+ <figure><video controls muted playsinline preload="metadata" poster="../assets/projects/contactlab/cover.png" aria-label="UR5e ContactLab 仿真演示" src="UR5e-10N.mp4"></video>
+ <figcaption class="caption clip"><a href="UR5e-10N.mp4">打开视频 · 83 秒</a><button type="button" data-seek="16">00:16 首次脱触</button><button type="button" data-seek="62">01:02 椭球面取舍</button><button type="button" data-seek="76">01:16 时延反例</button></figcaption></figure>
+ <div><div class="statline">33,792</div><strong>三轮 MuJoCo 仿真回合 · 6 条在线回放</strong><p>在同一工况下对照几何融合与合力估计。切到首次脱触案例，查看 1.432 s 附近法向力如何从正常载荷降至零。完整离线包另含 125 条回放。</p>
+ <div class="controls"><a class="press" href="replay/">打开三维回放 →</a><a class="press subtle" href="https://github.com/hertahikaru15552-collab/ur5e-contactlab">GitHub ↗</a></div>
+ <a href="https://github.com/hertahikaru15552-collab/ur5e-contactlab/releases/tag/v1.0.0">下载离线演示 ↗</a></div></section>
+ <section class="steps"><h2>压力、路径和时延的三轮取舍</h2><div class="panels"><article><span class="label">H1　12,096 回合</span><h3>压力更稳，路径偏差增加</h3><p>几何融合降低了整窗力损失，但两种传感条件下的路径误差分别增加 0.405 和 0.343 mm，均超过预设的 0.30 mm。</p></article><article><span class="label">H2　12,480 回合</span><h3>高时延下，降低增益更有效</h3><p>带噪、观测延迟 10 ms、执行延迟 4 ms 的一组试验中，A 与 B2 各成功 0/384 次，降低横向增益的 F400 成功 276/384 次。</p></article><article><span class="label">H3　9,216 回合</span><h3>动态调度未达到预设目标</h3><p>相对固定低增益，按时戳调度的策略仅改善约 0.095 mm，未达到 0.15 mm 的目标，严重回合还多一次。</p></article></div></section>
+ <div class="case-foot"><nav><a href="replay/?id=mechanism01-20261227T063823.192107Z%23000026">首次脱触 · 1.432 s ↗</a><a href="https://github.com/hertahikaru15552-collab/ur5e-contactlab/tree/main/evidence">查看对照表 ↗</a><a href="https://github.com/hertahikaru15552-collab/ur5e-contactlab/blob/main/REPRODUCE.md">复现 7 个小案例 ↗</a><a href="../projects/ur5e-motion-control/#pareto">UR5e 轨迹跟踪 ↗</a></nav><p>接触律与材料参数尚未做实物标定。回合内共享场景与随机种子，回合总数不能直接用作独立工件数。在线回放只展示选定样本，完整统计见仓库。 代码实现、仿真分析与页面整理使用了 Codex 辅助。</p></div></main>
+ <script src="chapters.js" defer></script><footer class="footer">
+    <div>
+      <span>Hauntuuu · 运动控制实验</span>
+      <nav aria-label="页脚链接">
+        <a href="../privacy-policy/index.html">Privacy</a>
+        <a href="../copyright-statement/index.html">Copyright</a>
+        <a href="../now/index.html">Now</a>
+        <a href="../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

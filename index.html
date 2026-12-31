@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="一个安静记录文字、项目与生活的私人博客。">
-  <title>Hauntuuu · Blog</title>
+  <meta name="description" content="Hauntuuu 的机器人运动控制作品集。浏览关节力矩保护、曲面接触控制与移动机器人实测，直接操作演示或阅读复现实验。">
+  <title>Hauntuuu · 机器人运动控制与项目记录</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/main.js" defer></script>
+  <link rel="stylesheet" href="assets/portfolio.css">
 </head>
 <body>
   <header class="site-header">
@@ -27,36 +28,27 @@
     </nav>
   </header>
 
-  <main class="main profile-main">
-    <section class="profile" aria-labelledby="profile-title">
-      <img class="avatar" src="assets/avatar.png" alt="Hauntuuu 的头像" width="150" height="150">
-      <h1 id="profile-title">Hauntuuu</h1>
-      <p class="motto">才识是年岁的冠冕，正如思念是我们共度的时间</p>
-    </section>
-
-    <section class="profile-intro" aria-labelledby="intro-title">
-      <div class="section-heading">
-        <h2 id="intro-title">个人简介</h2>
-      </div>
-      <p>本科毕业于西北农林科技大学机械类农业机械及其自动化，现电子科技大学机械工程（机器人与无人系统方向）硕士研究生在读。</p>
-    </section>
-
-    <section class="recent home-showcase" aria-labelledby="recent-title">
-      <div class="section-heading">
-        <h2 id="recent-title">项目</h2>
-        <a data-study-link href="research/">四组闭环实验 ↗</a>
-        <a href="projects/index.html">全部项目</a>
-      </div>
-      <article class="entry project-entry">
-        <a href="leap-amr/">
-          <img class="entry-media" width="1152" height="648" style="height:auto;aspect-ratio:16/9" src="assets/projects/leap-amr/cover.png" alt="LEAP 仿真到站误差与实车墙角对齐结果">
-          <span class="project-kicker">移动机器人 · LEAP 实车 / ROS 2 / Real2Sim</span>
-          <h3 style="text-wrap:balance">LEAP-AMR · <span style="display:inline-block">全向移动机器人</span><span style="display:inline-block">实时控制与高精度对接</span><span style="display:inline-block">（实车 + ROS 2）</span></h3>
-          <p>用激光雷达拟合两面墙，闭环修正底盘的位置和朝向。LEAP 实车单次墙角对齐的平面残差由 88.66 降至 5.38 mm。另在 ROS 2 / Nav2 仿真中，30 次配对到站的位置误差中位数由 69.48 降至 5.61 mm。</p>
-        </a>
-      </article>
-
-      <article class="entry project-entry">
+  <main class="main portfolio"><section class="identity" aria-labelledby="profile-title">
+ <img class="avatar" src="assets/avatar.png" alt="Hauntuuu 的头像" width="110" height="110">
+ <div><h1 id="profile-title">Hauntuuu</h1>
+ <p class="bio">电子科技大学机械工程硕士在读，研究方向为机器人与无人系统。<br>本科就读于西北农林科技大学，专业方向为农业机械及其自动化。</p>
+ <p class="motto">才识是年岁的冠冕，正如思念是我们共度的时间</p></div>
+ <nav class="home-links" aria-label="快速入口"><a href="#featured">重点项目 ↓</a><a href="#experiments">最新实验 ↓</a><a href="https://github.com/hertahikaru15552-collab">GitHub ↗</a></nav></section><section id="featured"><div class="pf-head"><h2>机器人运动控制</h2><a class="pf-link" href="projects/">全部项目 →</a></div><div class="spotlight"><article class="focus-card">
+ <a class="cover" href="roboguard-oss/" aria-label="查看 RoboGuard OSS 项目"><img src="assets/projects/roboguard-oss/lab.png" alt="双关节臂在通信延迟下的关节限位对比" width="960" height="540"></a>
+ <div class="focus-content"><span class="label">控制软件 · C++20 / WebAssembly</span>
+ <h3><a href="roboguard-oss/">RoboGuard OSS</a></h3><p>力矩没有超限，机械臂为什么还会撞上限位？在 30 ms 延迟的双关节仿真中，提前制动使越界时长从 86 ms 降至 0 ms。</p>
+ <div class="focus-actions"><a href="roboguard-oss/lab.html">操作实验台 →</a><a href="https://github.com/hertahikaru15552-collab/roboguard-oss" aria-label="RoboGuard OSS 源码">GitHub ↗</a></div></div>
+</article><article class="focus-card">
+ <a class="cover" href="contactlab/" aria-label="查看 UR5e ContactLab 项目"><img src="assets/projects/contactlab/cover.png" alt="UR5e 球头在曲面上保持法向接触" width="960" height="540"></a>
+ <div class="focus-content"><span class="label">接触控制 · MuJoCo / Python</span>
+ <h3><a href="contactlab/">UR5e ContactLab</a></h3><p>让球头沿未知曲面擦拭，压力更稳，路径也会更准吗？三轮共 33,792 个仿真回合，记录压力、路径和失载之间的取舍。</p>
+ <div class="focus-actions"><a href="contactlab/replay/">三维回放 →</a><a href="https://github.com/hertahikaru15552-collab/ur5e-contactlab" aria-label="UR5e ContactLab 源码">GitHub ↗</a></div></div>
+</article><article class="focus-card">
+ <a class="cover" href="leap-amr/" aria-label="查看 LEAP-AMR 项目"><img src="assets/projects/leap-amr/cover.png" alt="LEAP 对接实验的实车与仿真分项结果" width="960" height="540"></a>
+ <div class="focus-content"><span class="label">移动机器人 · 实车 / ROS 2</span>
+ <h3><a href="leap-amr/">LEAP-AMR</a></h3><p>用激光雷达拟合墙角，修正麦轮底盘的位置和朝向。一次实车闭环的平面残差从 88.66 降至 5.38 mm，另做了 30 次配对仿真。</p>
+ <div class="focus-actions"><a href="leap-amr/">查看实测 →</a><a href="https://github.com/hertahikaru15552-collab/leap-amr-docking-control" aria-label="LEAP-AMR 源码">GitHub ↗</a></div></div>
+</article></div></section><section id="experiments"><div class="pf-head"><h2>最新实验</h2><a class="pf-link" data-study-link href="research/">四组闭环实验 ↗</a></div><div class="updates"><article><h3><a href="projects/ur5e-motion-control/#pareto">UR5e · 速度上限改变时，阻尼怎么选？</a></h3><p>共 521 次扫描。近腕位形的指令峰值上限从 0.30 放宽到 0.40 rad/s 后，固定阻尼和自适应阻尼的位置误差排序反转。</p><a href="projects/ur5e-motion-control/#pareto">看实验图表 →</a><a href="https://github.com/hertahikaru15552-collab/ur5e-motion-control/blob/main/experiments/pareto/REPORT_UR5E_PARETO.md">报告与数据 ↗</a></article><article><h3><a href="projects/g1-delay-lab/#markov_delay">G1 · 网络拥塞时，提前执行能改善落地吗？</a></h3><p>180 回合仿真。重拥塞落地时，三种策略各完成 2/10，指令龄估计带来的参考前移没有提高完成数。</p><a href="projects/g1-delay-lab/#markov_delay">看实验图表 →</a><a href="https://github.com/hertahikaru15552-collab/g1-delay-lab/blob/main/experiments/markov_delay/REPORT_G1_MARKOV_DELAY.md">报告与数据 ↗</a></article></div></section><section id="more"><div class="pf-head"><h2>更多项目与设计</h2><a class="pf-link" href="#featured">返回重点项目 ↑</a></div><div class="more"><article class="entry project-entry">
         <a href="g1-kick/">
           <img class="entry-media" width="1024" height="576" style="height:auto;aspect-ratio:16/9" src="assets/projects/g1-kick/cover.png" alt="宇树 G1 在 MuJoCo 中单脚支撑，向球门右侧定向射门">
           <span class="project-kicker">国际公开赛 · HIM Open Build Challenge / MuJoCo 纯仿真</span>
@@ -64,8 +56,7 @@
           <p>G1 根据球的位置选择支撑脚、步幅和摆腿方向，触球后恢复双脚支撑。V2 在 90 次回归中全部稳定命中，过线横向误差 MAE 为 2.32 cm。扩展区 108 次均稳定命中，跌倒由 26 次降至 0 次。</p>
         </a>
       </article>
-
-      <article class="entry project-entry">
+<article class="entry project-entry">
         <a href="go2-wbc/">
           <img class="entry-media" width="1440" height="900" style="height:auto;aspect-ratio:auto" src="assets/projects/go2-wbc/dashboard.png" alt="Go2 四足全栈实测台中的状态估计、地形波形与步态对照">
           <span class="project-kicker">四足运动控制 · C++20 / EKF / MPC / WBC</span>
@@ -73,24 +64,23 @@
           <p>用纯 C++20 实现浮动基动力学、零堆分配 ADMM-QP、打滑自适应 EKF、200 Hz SRBD-MPC 与 500 Hz 全动力学 WBC-QP。166 组闭环覆盖地形与负重扰动，其中斜坡、台阶、起伏路与冰面完成 35/36 组。打开可切换地形波形与开源步态对照。</p>
         </a>
       </article>
-
-      <article class="entry project-entry">
+<article class="entry project-entry">
         <a href="roboguard/">
           <img class="entry-media" width="1440" height="900" style="height:auto;aspect-ratio:auto" src="assets/projects/roboguard/dashboard.png" alt="RoboGuard 三机型实时诊断台与浏览器 C++20 内核实验">
           <span class="project-kicker">运动控制 · C++20 / HOCBF-QP / WASM / ROS 2</span>
-          <h3>RoboGuard v2.0 · 跨机型力矩护栏与浏览器实时核</h3>
+          <h3>RoboGuard 研究版 · 跨机型力矩护栏与载荷分析</h3>
           <p>同一份 C++20 零堆分配力矩护栏接入 UR5e、Go2 与 G1，完成 352 组闭环。用二阶 HOCBF-QP 约束力矩，以雨流计数分析相对疲劳载荷。在浏览器拖动滑块，即可运行编译为 WebAssembly 的 C++20 内核，观察相平面安全包络。</p>
         </a>
       </article>
-      <article class="entry project-entry"><video class="entry-media" data-project-cover controls muted playsinline preload="none" width="960" height="540" style="width:100%;height:auto;aspect-ratio:16/9" poster="assets/projects/go2-mpc-validation/cover.jpg" aria-label="Go2 平地速度阶跃仿真"><source src="assets/projects/go2-mpc-validation/cover.mp4" type="video/mp4"><a href="assets/projects/go2-mpc-validation/cover.mp4">Go2 平地速度阶跃仿真</a></video>
+<article class="entry project-entry"><video class="entry-media" data-project-cover controls muted playsinline preload="none" width="960" height="540" style="width:100%;height:auto;aspect-ratio:16/9" poster="assets/projects/go2-mpc-validation/cover.jpg" aria-label="Go2 平地速度阶跃仿真"><source src="assets/projects/go2-mpc-validation/cover.mp4" type="video/mp4"><a href="assets/projects/go2-mpc-validation/cover.mp4">Go2 平地速度阶跃仿真</a></video>
         <a href="projects/go2-mpc-validation/index.html">
           <span class="project-kicker">四足机器人 · 模型预测控制</span><h3>Go2 四足机器人运动控制仿真与抗扰验证</h3><p>对照三档 MPC 求解频率，测量速度跟踪、侧推恢复，以及规划延迟对闭环运行的影响。</p>
         </a></article>
-      <article class="entry project-entry"><video class="entry-media" data-project-cover controls muted playsinline preload="none" width="960" height="540" style="width:100%;height:auto;aspect-ratio:16/9" poster="assets/projects/ur5e-motion-control/cover.jpg" aria-label="UR5e 末端三圈画圆仿真"><source src="assets/projects/ur5e-motion-control/cover.mp4" type="video/mp4"><a href="assets/projects/ur5e-motion-control/cover.mp4">UR5e 末端三圈画圆仿真</a></video>
+<article class="entry project-entry"><video class="entry-media" data-project-cover controls muted playsinline preload="none" width="960" height="540" style="width:100%;height:auto;aspect-ratio:16/9" poster="assets/projects/ur5e-motion-control/cover.jpg" aria-label="UR5e 末端三圈画圆仿真"><source src="assets/projects/ur5e-motion-control/cover.mp4" type="video/mp4"><a href="assets/projects/ur5e-motion-control/cover.mp4">UR5e 末端三圈画圆仿真</a></video>
         <a href="projects/ur5e-motion-control/index.html">
-          <span class="project-kicker">机械臂 · 运动学与控制</span><h3>UR5e 机械臂轨迹跟踪与运动控制验证</h3><p>用画圆轨迹测量末端误差，用单关节扰动检验雅可比近似，并对照奇异位形附近的控制表现。</p>
+          <span class="project-kicker">机械臂 · 运动学与控制</span><h3>UR5e 机械臂轨迹跟踪与运动控制验证</h3><p>画圆、奇异位形与接触控制的基准实验。新增 339 次主网格与 182 次加密扫描，检验阻尼和速度上限的取舍。</p>
         </a></article>
-      <article class="entry project-entry">
+<article class="entry project-entry">
         <a href="projects/smart-car/index.html">
           <video class="entry-media" data-project-cover preload="none" loop muted playsinline poster="assets/projects/smart-car/demo-poster.png">
             <source src="assets/projects/smart-car/demo.mp4" type="video/mp4">
@@ -100,11 +90,11 @@
           <p>完成机械臂建模、控制系统设计和整机调试。项目包含语音控制、红外避障、颜色识别、机械臂抓取和喷药模拟。</p>
         </a>
       </article>
-      <article class="entry project-entry"><video class="entry-media" style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="assets/projects/g1-delay-lab/poster.jpg" aria-label="G1 人形机器人全身动作跟踪与延迟补偿"><source src="assets/projects/g1-delay-lab/demo.mp4" type="video/mp4"></video><a href="projects/g1-delay-lab/index.html"><span class="project-kicker">人形机器人 · MuJoCo / ONNX</span><h3>G1 人形机器人全身动作跟踪与延迟补偿</h3><p>在 MuJoCo 中给 G1 的关节指令加入延迟，用 C++ 前移参考窗口，比较双脚支撑、转身和单脚落地时的跟踪误差。</p></a></article>
-      <article class="entry project-entry"><video class="entry-media" style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="assets/projects/libero-dual-view-agent/poster.jpg" aria-label="LIBERO 双视角机械臂抓放智能体"><source src="assets/projects/libero-dual-view-agent/demo.mp4" type="video/mp4"></video><a href="projects/libero-dual-view-agent/index.html"><span class="project-kicker">具身智能 · 双相机视觉</span><h3>LIBERO 双视角机械臂抓放智能体</h3><p>外部相机定位目标，腕部相机校正抓放位置。C++ 根据位姿误差生成机械臂与夹爪的七维动作。</p></a></article>
-      <article class="entry project-entry"><video class="entry-media" style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="assets/projects/booster-3v3-soccer/poster.jpg?v=4cf4322db4" aria-label="Booster Champion 3v3 机器人足球"><source src="assets/projects/booster-3v3-soccer/demo.mp4?v=7a9040ca92" type="video/mp4"></video><a href="projects/booster-3v3-soccer/index.html"><span class="project-kicker">多机器人协作 · 仿真足球</span><h3>Booster Champion 3v3 机器人足球</h3><p>行为树分配抢球、接应和补位。C++ 根据球员位姿和场上障碍计算行走方向、前进速度和避让动作。</p></a></article>
-      <article class="entry project-entry"><img class="entry-media" style="object-fit:contain" loading="lazy" src="assets/projects/wheel-center-lock/plate-01.png" alt="中央锁止结构四零件分解图"><a href="projects/wheel-center-lock/index.html"><span class="project-kicker">机械结构 · 有限元与疲劳</span><h3>F1 赛车车轮中央锁止结构设计与疲劳评估</h3><p>四零件装配在轴向力、径向力和扭矩联合作用下，轴尾是基准方案最先累积疲劳损伤的部位。课程设计比较了局部改型的收益和代价。</p></a></article>
-      <article class="entry thesis-entry">
+<article class="entry project-entry"><video class="entry-media" style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="assets/projects/g1-delay-lab/poster.jpg" aria-label="G1 人形机器人全身动作跟踪与延迟补偿"><source src="assets/projects/g1-delay-lab/demo.mp4" type="video/mp4"></video><a href="projects/g1-delay-lab/index.html"><span class="project-kicker">人形机器人 · MuJoCo / ONNX</span><h3>G1 人形机器人全身动作跟踪与延迟补偿</h3><p>从固定延迟扩展至马尔可夫信道，比较 180 个仿真回合中不同参考前移方法的完成率、存活时间和力矩饱和。</p></a></article>
+<article class="entry project-entry"><video class="entry-media" style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="assets/projects/libero-dual-view-agent/poster.jpg" aria-label="LIBERO 双视角机械臂抓放智能体"><source src="assets/projects/libero-dual-view-agent/demo.mp4" type="video/mp4"></video><a href="projects/libero-dual-view-agent/index.html"><span class="project-kicker">具身智能 · 双相机视觉</span><h3>LIBERO 双视角机械臂抓放智能体</h3><p>外部相机定位目标，腕部相机校正抓放位置。C++ 根据位姿误差生成机械臂与夹爪的七维动作。</p></a></article>
+<article class="entry project-entry"><video class="entry-media" style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain" data-project-cover controls muted playsinline preload="none" poster="assets/projects/booster-3v3-soccer/poster.jpg?v=4cf4322db4" aria-label="Booster Champion 3v3 机器人足球"><source src="assets/projects/booster-3v3-soccer/demo.mp4?v=7a9040ca92" type="video/mp4"></video><a href="projects/booster-3v3-soccer/index.html"><span class="project-kicker">多机器人协作 · 仿真足球</span><h3>Booster Champion 3v3 机器人足球</h3><p>行为树分配抢球、接应和补位。C++ 根据球员位姿和场上障碍计算行走方向、前进速度和避让动作。</p></a></article>
+<article class="entry project-entry"><img class="entry-media" style="object-fit:contain" loading="lazy" src="assets/projects/wheel-center-lock/plate-01.png" alt="中央锁止结构四零件分解图"><a href="projects/wheel-center-lock/index.html"><span class="project-kicker">机械结构 · 有限元与疲劳</span><h3>F1 赛车车轮中央锁止结构设计与疲劳评估</h3><p>四零件装配在轴向力、径向力和扭矩联合作用下，轴尾是基准方案最先累积疲劳损伤的部位。课程设计比较了局部改型的收益和代价。</p></a></article>
+<article class="entry thesis-entry">
         <a href="projects/thesis/index.html">
           <img class="entry-media" src="assets/projects/thesis/machine-model.png" alt="直注式玉米秸秆粉碎深埋还田机三维模型">
           <span class="project-kicker">本科毕业设计 · 机械设计 / 自动控制</span>
@@ -116,13 +106,10 @@
             <li>使用 ANSYS Workbench 对双圆盘开沟器进行静力学和模态分析，验证结构满足设计要求。</li>
           </ul>
         </a>
-      </article>
-    </section>
-  </main>
-
-  <footer class="footer">
+      </article></div></section></main>
+<footer class="footer">
     <div>
-      <span>全站约 2,400 字 / 慢慢写，不着急。</span>
+      <span>慢慢写，不着急。</span>
       <nav aria-label="页脚链接">
         <a href="privacy-policy/index.html">Privacy</a>
         <a href="copyright-statement/index.html">Copyright</a>

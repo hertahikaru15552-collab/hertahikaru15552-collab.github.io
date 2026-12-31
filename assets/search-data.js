@@ -1,5 +1,10 @@
 window.BLOG_SEARCH_DATA = [
-{"title": "RoboGuard · 机器人力矩护栏与载荷诊断", "summary": "在 UR5e 机械臂与 Go2 四足机器人的 174 次仿真闭环中，对比原始指令、静态限幅和力矩护栏。打开诊断台可查看故障发生前后的力矩波形、跟踪误差与机械载荷。", "tags": ["RoboGuard", "UR5e", "Go2", "C++20", "ROS 2", "MuJoCo", "力矩护栏", "机械载荷"], "url": "../roboguard/"},
+{"title": "RoboGuard OSS · 控制软件", "summary": "力矩没有超限，机械臂为什么还会撞上限位？在 30 ms 延迟的双关节仿真中，提前制动使越界时长从 86 ms 降至 0 ms。", "tags": ["RoboGuard OSS", "控制软件 · C++20 / WebAssembly", "HOCBF 力矩保护"], "url": "../roboguard-oss/"},
+{"title": "UR5e ContactLab · 接触控制", "summary": "让球头沿未知曲面擦拭，压力更稳，路径也会更准吗？三轮共 33,792 个仿真回合，记录压力、路径和失载之间的取舍。", "tags": ["UR5e ContactLab", "接触控制 · MuJoCo / Python", "ContactLab 擦拭 曲面 10 N"], "url": "../contactlab/"},
+{"title": "LEAP-AMR · 移动机器人", "summary": "用激光雷达拟合墙角，修正麦轮底盘的位置和朝向。一次实车闭环的平面残差从 88.66 降至 5.38 mm，另做了 30 次配对仿真。", "tags": ["LEAP-AMR", "移动机器人 · 实车 / ROS 2", "LEAP-AMR 全向底盘 机器人"], "url": "../leap-amr/"},
+{"title": "UR5e · 速度上限改变时，阻尼怎么选？", "summary": "共 521 次扫描。近腕位形的指令峰值上限从 0.30 放宽到 0.40 rad/s 后，固定阻尼和自适应阻尼的位置误差排序反转。", "tags": ["ur5e", "Pareto 阻尼 三目标"], "url": "../projects/ur5e-motion-control/#pareto"},
+{"title": "G1 · 网络拥塞时，提前执行能改善落地吗？", "summary": "180 回合仿真。重拥塞落地时，三种策略各完成 2/10，指令龄估计带来的参考前移没有提高完成数。", "tags": ["g1", "马尔可夫 信道 EWMA"], "url": "../projects/g1-delay-lab/#markov_delay"},
+{"title": "RoboGuard 研究版 · 机器人力矩护栏与载荷诊断", "summary": "在 UR5e、Go2 与 G1 的历史仿真中，对比原始指令、静态限幅和力矩护栏。打开诊断台可查看故障发生前后的力矩波形、跟踪误差与机械载荷。", "tags": ["RoboGuard", "UR5e", "Go2", "C++20", "ROS 2", "MuJoCo", "力矩护栏", "机械载荷"], "url": "../roboguard/"},
 {"title": "Go2 四足机器人运动控制仿真与抗扰验证", "summary": "对照三档 MPC 求解频率，测量速度跟踪、侧推恢复，以及规划延迟对闭环运行的影响。", "tags": ["Go2", "MuJoCo", "MPC", "ROS 2", "acados", "四足机器人"], "url": "../projects/go2-mpc-validation/index.html"},
 {"title": "UR5e 机械臂轨迹跟踪与运动控制验证", "summary": "用画圆轨迹测量末端误差，用单关节扰动检验雅可比近似，并对照奇异位形附近的控制表现。", "tags": ["UR5e", "MuJoCo", "雅可比", "奇异位形", "机械臂", "C++"], "url": "../projects/ur5e-motion-control/index.html"},
   {
